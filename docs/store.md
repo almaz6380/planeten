@@ -57,8 +57,11 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
 
 ### 2. Google Play Console
 
-1. **App erstellen**: Name `Planeten-Fusion`, Standardsprache Deutsch, **Spiel**,
-   **kostenlos**.
+1. **App erstellen**: Name `Planet Fusion`, Standardsprache **Englisch (en-US)**
+   (so gewünscht am 07.12.2026), **Spiel**, **kostenlos**. Den vollen Titel
+   „Planet Fusion: Solar System“ setzt später der Workflow. ⚠ Beim ersten Release
+   braucht der Was-ist-neu-Text dann auch eine en-US-Fassung
+   (`scripts/play-upload.py`, `releaseNotes` steht bisher nur auf de-DE).
 2. **Nutzer und Berechtigungen** → Dienstkonto
    `play-upload@wellbooked-501311.iam.gserviceaccount.com` für Planeten-Fusion
    freischalten (Admin). Sonst antwortet die API mit `403 PERMISSION_DENIED`.
