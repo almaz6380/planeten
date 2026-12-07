@@ -1,0 +1,130 @@
+/* Fredoka (SIL Open Font License, src/schrift/OFL.txt) fuer Titel und Knoepfe.
+   ⚠ Liegt im App-Paket statt bei Google Fonts: Die App laeuft offline.
+   Nur Latein — Kyrillisch, Arabisch und CJK fallen auf die Systemschrift. */
+@font-face { font-family: 'Fredoka'; font-weight: 600; font-display: swap; src: url('./schrift/fredoka-600.woff2') format('woff2'); }
+@font-face { font-family: 'Fredoka'; font-weight: 700; font-display: swap; src: url('./schrift/fredoka-700.woff2') format('woff2'); }
+
+:root {
+  --nacht: #070a1f; --karte: rgba(18, 24, 66, 0.86); --rand: rgba(160, 180, 255, 0.28);
+  --text: #f3f5ff; --leise: #a9b3e0; --gold: #ffd65a; --rosa: #ff8fc8; --blau: #8fd3ff;
+  --schrift: 'Fredoka', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --oben: env(safe-area-inset-top); --unten: env(safe-area-inset-bottom); --banner: 0px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--nacht); color: var(--text); overflow: hidden;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+#cv { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#sicher { position: fixed; visibility: hidden; pointer-events: none; padding-top: var(--oben); padding-bottom: var(--unten); }
+#ui { position: fixed; inset: 0; pointer-events: none; }
+#ui > * { pointer-events: auto; }
+#ui > .durch { pointer-events: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+/* --- Schichten --- */
+.schicht { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+  padding: calc(var(--oben) + 16px) 16px calc(var(--unten) + var(--banner) + 16px); animation: rein 0.28s ease-out both; }
+.schicht.dunkel { background: rgba(5, 7, 25, 0.62); }
+.schicht.unten { justify-content: flex-end; }
+.schicht.mitte { justify-content: center; }
+.schicht.durch { pointer-events: none; }
+.schicht.durch > * { pointer-events: auto; }
+@keyframes rein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+.karte { width: 100%; max-width: 380px; background: var(--karte); border: 1px solid var(--rand); border-radius: 26px;
+  padding: 22px 20px 20px; text-align: center; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45); }
+.karte.breit { max-width: 460px; }
+.titel { font-family: var(--schrift); font-weight: 700; letter-spacing: 0.3px; margin: 0 0 6px; }
+.verlauf { background: linear-gradient(90deg, var(--gold), var(--rosa) 55%, var(--blau)); -webkit-background-clip: text;
+  background-clip: text; color: transparent; }
+.gross { font-family: var(--schrift); font-weight: 700; font-size: 56px; line-height: 1.05; margin: 2px 0; }
+p { margin: 6px 0; line-height: 1.4; color: #d8defa; font-size: 15px; }
+.leise { color: var(--leise); font-size: 13px; }
+
+.knopf { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 10px; padding: 14px 16px;
+  border-radius: 18px; border: 1px solid var(--rand); background: rgba(255, 255, 255, 0.06); font-family: var(--schrift);
+  font-weight: 600; font-size: 17px; transition: transform 0.08s; }
+.knopf:active { transform: scale(0.97); }
+.knopf.haupt { border: 0; color: #24113d; font-size: 20px; font-weight: 700; padding: 16px;
+  background: linear-gradient(90deg, var(--gold), var(--rosa)); box-shadow: 0 6px 20px rgba(255, 150, 200, 0.3); }
+.knopf.video { border: 0; color: #08233a; background: linear-gradient(90deg, #8ff0c8, var(--blau)); }
+.knopf[disabled] { opacity: 0.5; }
+.zeile { display: flex; gap: 10px; width: 100%; }
+.zeile > .knopf { flex: 1; }
+
+.rund { position: absolute; top: calc(var(--oben) + 12px); width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--rand); background: rgba(22, 30, 80, 0.75); display: flex; align-items: center; justify-content: center; padding: 0; }
+.rund svg { width: 20px; height: 20px; }
+.rechts { inset-inline-end: 12px; }
+
+/* --- Menue --- */
+.menue-kopf { text-align: center; margin-top: 6px; }
+.menue-kopf h1 { font-size: 40px; margin: 0; }
+.menue-kopf p { margin: 2px 0 0; color: var(--leise); }
+.modi { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 12px; }
+.modus { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; padding: 14px 16px; text-align: start;
+  border-radius: 24px; border: 1px solid var(--rand); background: var(--karte); }
+.modus.haupt { border: 2px solid rgba(255, 214, 90, 0.7); box-shadow: 0 0 0 4px rgba(255, 214, 90, 0.08), 0 10px 30px rgba(0, 0, 0, 0.4); }
+.modus canvas { width: 64px; height: 64px; flex: none; }
+.modus b { display: block; font-family: var(--schrift); font-size: 22px; font-weight: 700; }
+.modus span { display: block; color: var(--leise); font-size: 13.5px; line-height: 1.3; }
+.modus .rekord { position: absolute; top: 10px; inset-inline-end: 14px; font-family: var(--schrift); font-size: 13px; color: var(--gold); }
+.leiste { display: flex; gap: 8px; width: 100%; max-width: 420px; margin-top: 12px; }
+.leiste .knopf { margin: 0; flex-direction: column; gap: 2px; font-size: 13.5px; padding: 10px 6px; }
+.leiste svg { width: 24px; height: 24px; }
+
+/* --- Album --- */
+.liste { width: 100%; max-width: 460px; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; flex: 1; min-height: 0; }
+.raster { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-bottom: 8px; }
+.sammel { background: var(--karte); border: 1px solid var(--rand); border-radius: 20px; padding: 10px 10px 12px; text-align: center; }
+.sammel canvas { width: 96px; height: 96px; }
+.sammel b { display: block; font-family: var(--schrift); font-size: 17px; }
+.sammel small { display: block; color: var(--leise); font-size: 12.5px; line-height: 1.3; margin-top: 4px; }
+.sammel.zu b { color: var(--leise); }
+.kopfzeile { width: 100%; max-width: 460px; display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.kopfzeile h2 { flex: 1; margin: 0; font-size: 24px; text-align: center; }
+.kopfzeile .rund { position: static; }
+.kopfzeile .platz { width: 42px; }
+
+/* --- Einstellungen --- */
+.einst { width: 100%; max-width: 460px; display: flex; flex-direction: column; gap: 8px; }
+.schalter { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-radius: 18px;
+  background: var(--karte); border: 1px solid var(--rand); font-size: 16px; width: 100%; }
+.schalter i { font-style: normal; font-family: var(--schrift); padding: 4px 12px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); }
+.schalter.an i { background: linear-gradient(90deg, var(--gold), var(--rosa)); color: #24113d; }
+.sprachen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.sprachen button { padding: 9px 4px; border-radius: 12px; border: 1px solid var(--rand); background: rgba(255, 255, 255, 0.05); font-size: 14px; }
+.sprachen button.aktiv { background: rgba(255, 214, 90, 0.2); border-color: var(--gold); }
+.einst a { color: var(--blau); text-decoration: none; }
+.links { display: flex; justify-content: center; gap: 18px; margin-top: 8px; font-size: 14px; }
+
+/* --- Spiel --- */
+.tipp { position: absolute; left: 0; right: 0; margin-inline: auto; top: calc(var(--oben) + 74px); width: min(92%, 380px);
+  padding: 10px 14px; border-radius: 16px; background: rgba(18, 24, 66, 0.9); border: 1px solid rgba(255, 214, 90, 0.5);
+  font-size: 15px; text-align: center; pointer-events: none; animation: rein 0.3s ease-out both; }
+.meldung { position: absolute; left: 0; right: 0; margin-inline: auto; width: fit-content; bottom: calc(var(--unten) + var(--banner) + 90px);
+  padding: 10px 16px; border-radius: 14px; background: rgba(18, 24, 66, 0.95); border: 1px solid var(--rand); font-size: 15px;
+  pointer-events: none; animation: rein 0.25s ease-out both; max-width: 90%; text-align: center; }
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* --- Ergaenzungen fuer app.ts --- */
+.luecke { flex: 1; min-height: 40px; }
+.mit-icon { display: inline-flex; align-items: center; gap: 8px; }
+.leiste .mit-icon { flex-direction: column; gap: 3px; }
+.knopf svg { width: 22px; height: 22px; flex: none; }
+[dir='rtl'] .spiegeln svg { transform: scaleX(-1); }
+.modus .rekord { font-style: normal; }
+.modus[data-modus='system'] .rekord { color: var(--gold); }
+.unterkopf { font-size: 16px; color: var(--leise); margin: 10px 4px 2px; text-align: start; }
+.mitte-text { text-align: center; margin-top: 10px; }
+.groesster { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 0 6px; color: #d8defa; font-size: 15px; }
+.groesster canvas { width: 44px; height: 44px; }
+.neuer-rekord { font-family: var(--schrift); font-weight: 700; font-size: 20px; color: var(--gold); }
+.kauf-stern { width: 64px; height: 64px; margin: 0 auto 6px; color: var(--gold); }
+.kauf-stern svg { width: 100%; height: 100%; fill: rgba(255, 214, 90, 0.25); }
+.pause .zeile { margin-top: 12px; }
+.pause .zeile .schalter { flex: 1; font-size: 14px; padding: 10px 12px; }
+.album > .leise { margin: -6px 0 10px; }
+.menue .modi, .menue .leiste { flex: none; }
+@media (max-height: 640px) { .menue-kopf h1 { font-size: 32px; } .modus { padding: 10px 14px; } .modus canvas { width: 52px; height: 52px; } }

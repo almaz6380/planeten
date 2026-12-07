@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "pl-PL"
+    ],
+    "appstore": [
+      "pl"
+    ]
+  },
+  "play": {
+    "title": "Fuzja Planet: Układ Słoneczny",
+    "shortDescription": "Rzucaj planety do wirującego Układu Słonecznego – łącz takie same aż w Słońce!",
+    "fullDescription": "W środku świeci Słońce, wokół niego powoli obraca się twój Układ Słoneczny – a ty wrzucasz do niego planety.\n\nDotknij krawędzi: stamtąd planeta leci w stronę Słońca i zatrzymuje się przy nim albo przy innych planetach. Gdy spotkają się dwie takie same, łączą się w następną, większą: pył gwiezdny zmienia się w kometę, kometa w planetoidę, potem przychodzą Księżyc, Merkury, Mars, Wenus, Ziemia, Neptun, Saturn i Jowisz. A dwa Jowisze? Stają się Słońcem – z błyskiem światła, falą uderzeniową i punktami bonusowymi. Ponieważ cały układ się obraca, spotykają się planety, do których nigdy nie dotarłbyś bezpośrednio. Ale uwaga: jeśli planeta zbyt długo zostaje poza pierścieniem, układ jest pełny.\n\nALBUM PLANET\nKażde nowe ciało niebieskie trafia do twojego albumu, z obrazkiem i krótką, ciekawą informacją: Dlaczego Mars jest czerwony? Ile Ziem zmieści się w Jowiszu? Kto znajdzie wszystkie dwanaście?\n\nDWA TRYBY GRY\n• Układ Słoneczny: układaj dookoła, z grawitacją ciągnącą do środka i powolnym obrotem\n• Klasyczny: planety spadają z góry do słoika\n\nPONADTO\n• Sympatyczne planety z buziami – boją się, gdy robi się ciasno\n• Krótki samouczek w pierwszej rundzie\n• Osobny rekord dla każdego trybu\n• Gdy wszystko jest pełne, zrób raz miejsce – dzięki dobrowolnemu filmikowi\n• 13 języków\n• Działa offline, bez połączenia z internetem\n• Bez zakładania konta\n• Reklamy usuniesz jednorazowym zakupem\n• Dźwięk i wibracje, oba można wyłączyć"
+  },
+  "appstore": {
+    "name": "Fuzja Planet: Układ Słoneczny",
+    "subtitle": "Rzucaj, łącz, odkrywaj",
+    "keywords": "planety,kosmos,słońce,łączenie,fizyka,puzzle,łamigłówka,casual,offline,księżyc,ziemia,jowisz,saturn",
+    "promotionalText": "Układ Słoneczny, który się obraca: rzucaj planety z krawędzi w stronę Słońca, łącz takie same i zbierz w albumie wszystkie dwanaście ciał niebieskich.",
+    "description": "W środku świeci Słońce, wokół niego powoli obraca się twój Układ Słoneczny – a ty wrzucasz do niego planety.\n\nDotknij krawędzi: stamtąd planeta leci w stronę Słońca i zatrzymuje się przy nim albo przy innych planetach. Gdy spotkają się dwie takie same, łączą się w następną, większą: pył gwiezdny zmienia się w kometę, kometa w planetoidę, potem przychodzą Księżyc, Merkury, Mars, Wenus, Ziemia, Neptun, Saturn i Jowisz. A dwa Jowisze? Stają się Słońcem – z błyskiem światła, falą uderzeniową i punktami bonusowymi. Ponieważ cały układ się obraca, spotykają się planety, do których nigdy nie dotarłbyś bezpośrednio. Ale uwaga: jeśli planeta zbyt długo zostaje poza pierścieniem, układ jest pełny.\n\nALBUM PLANET\nKażde nowe ciało niebieskie trafia do twojego albumu, z obrazkiem i krótką, ciekawą informacją: Dlaczego Mars jest czerwony? Ile Ziem zmieści się w Jowiszu? Kto znajdzie wszystkie dwanaście?\n\nDWA TRYBY GRY\n• Układ Słoneczny: układaj dookoła, z grawitacją ciągnącą do środka i powolnym obrotem\n• Klasyczny: planety spadają z góry do słoika\n\nPONADTO\n• Sympatyczne planety z buziami – boją się, gdy robi się ciasno\n• Krótki samouczek w pierwszej rundzie\n• Osobny rekord dla każdego trybu\n• Gdy wszystko jest pełne, zrób raz miejsce – dzięki dobrowolnemu filmikowi\n• 13 języków\n• Działa offline, bez połączenia z internetem\n• Bez zakładania konta\n• Reklamy usuniesz jednorazowym zakupem\n• Dźwięk i wibracje, oba można wyłączyć"
+  }
+}

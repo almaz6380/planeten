@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "it-IT"
+    ],
+    "appstore": [
+      "it"
+    ]
+  },
+  "play": {
+    "title": "Fusione Planetaria",
+    "shortDescription": "Lancia pianeti in un sistema solare che ruota: unisci gli uguali fino al Sole!",
+    "fullDescription": "Al centro splende il Sole, intorno ruota lentamente il tuo sistema solare – e tu ci lanci dentro i pianeti.\n\nTocca il bordo: da lì il pianeta vola verso il Sole e si ferma contro di lui o contro altri pianeti. Quando due uguali si incontrano, si fondono nel successivo più grande: la polvere di stelle diventa una cometa, la cometa un asteroide, poi Luna, Mercurio, Marte, Venere, Terra, Nettuno, Saturno e Giove. E due Giove? Diventano un Sole – con lampo di luce, onda d’urto e punti bonus. Poiché l’intero sistema ruota, si incontrano pianeti che non avresti mai potuto raggiungere direttamente. Ma attenzione: se un pianeta resta troppo a lungo fuori dall’anello, il sistema è pieno.\n\nALBUM DEI PIANETI\nOgni nuovo corpo celeste finisce nel tuo album, con un’immagine e una curiosità breve e affascinante: perché Marte è rosso? Quante Terre entrano in Giove? Riuscirai a trovarli tutti e dodici?\n\nDUE MODALITÀ DI GIOCO\n• Sistema solare: impila tutto intorno, con la gravità verso il centro e una rotazione lenta\n• Classico: i pianeti cadono dall’alto in un barattolo\n\nINOLTRE\n• Pianeti simpatici con le facce – si spaventano quando lo spazio si stringe\n• Breve tutorial nella prima partita\n• Un record per ogni modalità\n• Quando è tutto pieno, fai spazio una volta – con un video facoltativo\n• 13 lingue\n• Si gioca offline, senza connessione internet\n• Nessun account necessario\n• Rimuovi la pubblicità con un unico acquisto\n• Suoni e vibrazione, entrambi disattivabili"
+  },
+  "appstore": {
+    "name": "Fusione Planetaria",
+    "subtitle": "Lancia, unisci, scopri",
+    "keywords": "pianeti,spazio,sole,unire,fisica,puzzle,rompicapo,casual,offline,luna,terra,giove,saturno,stelle",
+    "promotionalText": "Un sistema solare che ruota: lancia pianeti dal bordo verso il Sole, unisci quelli uguali e colleziona tutti i dodici corpi celesti nel tuo album.",
+    "description": "Al centro splende il Sole, intorno ruota lentamente il tuo sistema solare – e tu ci lanci dentro i pianeti.\n\nTocca il bordo: da lì il pianeta vola verso il Sole e si ferma contro di lui o contro altri pianeti. Quando due uguali si incontrano, si fondono nel successivo più grande: la polvere di stelle diventa una cometa, la cometa un asteroide, poi Luna, Mercurio, Marte, Venere, Terra, Nettuno, Saturno e Giove. E due Giove? Diventano un Sole – con lampo di luce, onda d’urto e punti bonus. Poiché l’intero sistema ruota, si incontrano pianeti che non avresti mai potuto raggiungere direttamente. Ma attenzione: se un pianeta resta troppo a lungo fuori dall’anello, il sistema è pieno.\n\nALBUM DEI PIANETI\nOgni nuovo corpo celeste finisce nel tuo album, con un’immagine e una curiosità breve e affascinante: perché Marte è rosso? Quante Terre entrano in Giove? Riuscirai a trovarli tutti e dodici?\n\nDUE MODALITÀ DI GIOCO\n• Sistema solare: impila tutto intorno, con la gravità verso il centro e una rotazione lenta\n• Classico: i pianeti cadono dall’alto in un barattolo\n\nINOLTRE\n• Pianeti simpatici con le facce – si spaventano quando lo spazio si stringe\n• Breve tutorial nella prima partita\n• Un record per ogni modalità\n• Quando è tutto pieno, fai spazio una volta – con un video facoltativo\n• 13 lingue\n• Si gioca offline, senza connessione internet\n• Nessun account necessario\n• Rimuovi la pubblicità con un unico acquisto\n• Suoni e vibrazione, entrambi disattivabili"
+  }
+}

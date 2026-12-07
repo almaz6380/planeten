@@ -1,0 +1,24 @@
+{
+  "storeCodes": {
+    "play": [
+      "pt-BR",
+      "pt-PT"
+    ],
+    "appstore": [
+      "pt-BR",
+      "pt-PT"
+    ]
+  },
+  "play": {
+    "title": "Fusão Planetária",
+    "shortDescription": "Lance planetas em um sistema solar que gira e junte os iguais até formar um Sol!",
+    "fullDescription": "No centro brilha o Sol, ao redor dele o seu sistema solar gira devagar – e você lança os planetas lá dentro.\n\nToque na borda: de lá o planeta voa em direção ao Sol e para junto dele ou de outros planetas. Quando dois iguais se encontram, eles se fundem no próximo maior: a poeira estelar vira cometa, o cometa vira asteroide, depois vêm Lua, Mercúrio, Marte, Vênus, Terra, Netuno, Saturno e Júpiter. E dois Júpiteres? Eles viram um Sol – com clarão de luz, onda de choque e pontos de bônus. Como o sistema inteiro gira, planetas que você nunca alcançaria diretamente acabam se encontrando. Mas cuidado: se um planeta ficar tempo demais fora do anel, o sistema está cheio.\n\nÁLBUM DE PLANETAS\nCada novo corpo celeste vai para o seu álbum, com imagem e uma curiosidade curta e fascinante: por que Marte é vermelho? Quantas Terras cabem em Júpiter? Você consegue encontrar todos os doze?\n\nDOIS MODOS DE JOGO\n• Sistema Solar: empilhe ao redor, com gravidade puxando para o centro e um giro lento\n• Clássico: os planetas caem do alto dentro de um pote\n\nALÉM DISSO\n• Planetas simpáticos com rostinhos – eles ficam com medo quando o espaço aperta\n• Tutorial curto na primeira partida\n• Um recorde para cada modo\n• Quando tudo estiver cheio, abra espaço uma vez – com um vídeo opcional\n• 13 idiomas\n• Funciona offline, sem conexão com a internet\n• Não precisa de conta\n• Remova os anúncios com uma compra única\n• Som e vibração, ambos podem ser desligados"
+  },
+  "appstore": {
+    "name": "Fusão Planetária",
+    "subtitle": "Lance, junte, descubra",
+    "keywords": "planetas,espaço,sol,juntar,fusão,física,quebra-cabeça,casual,offline,lua,terra,júpiter,saturno",
+    "promotionalText": "Um sistema solar que gira: lance planetas da borda em direção ao Sol, junte os iguais e colecione todos os doze corpos celestes no seu álbum.",
+    "description": "No centro brilha o Sol, ao redor dele o seu sistema solar gira devagar – e você lança os planetas lá dentro.\n\nToque na borda: de lá o planeta voa em direção ao Sol e para junto dele ou de outros planetas. Quando dois iguais se encontram, eles se fundem no próximo maior: a poeira estelar vira cometa, o cometa vira asteroide, depois vêm Lua, Mercúrio, Marte, Vênus, Terra, Netuno, Saturno e Júpiter. E dois Júpiteres? Eles viram um Sol – com clarão de luz, onda de choque e pontos de bônus. Como o sistema inteiro gira, planetas que você nunca alcançaria diretamente acabam se encontrando. Mas cuidado: se um planeta ficar tempo demais fora do anel, o sistema está cheio.\n\nÁLBUM DE PLANETAS\nCada novo corpo celeste vai para o seu álbum, com imagem e uma curiosidade curta e fascinante: por que Marte é vermelho? Quantas Terras cabem em Júpiter? Você consegue encontrar todos os doze?\n\nDOIS MODOS DE JOGO\n• Sistema Solar: empilhe ao redor, com gravidade puxando para o centro e um giro lento\n• Clássico: os planetas caem do alto dentro de um pote\n\nALÉM DISSO\n• Planetas simpáticos com rostinhos – eles ficam com medo quando o espaço aperta\n• Tutorial curto na primeira partida\n• Um recorde para cada modo\n• Quando tudo estiver cheio, abra espaço uma vez – com um vídeo opcional\n• 13 idiomas\n• Funciona offline, sem conexão com a internet\n• Não precisa de conta\n• Remova os anúncios com uma compra única\n• Som e vibração, ambos podem ser desligados"
+  }
+}

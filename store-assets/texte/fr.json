@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "fr-FR"
+    ],
+    "appstore": [
+      "fr-FR"
+    ]
+  },
+  "play": {
+    "title": "Fusion Planètes",
+    "shortDescription": "Lance des planètes dans un système solaire qui tourne, fusionne-les en Soleil !",
+    "fullDescription": "Au centre brille le Soleil, autour tourne lentement ton système solaire – et c’est toi qui y lances les planètes.\n\nTouche le bord : de là, la planète file vers le Soleil et s’arrête contre lui ou contre d’autres planètes. Quand deux identiques se rencontrent, elles fusionnent en la suivante, plus grande : la poussière d’étoiles devient comète, la comète un astéroïde, puis viennent Lune, Mercure, Mars, Vénus, Terre, Neptune, Saturne et Jupiter. Et deux Jupiter ? Ils deviennent un Soleil – avec éclair de lumière, onde de choc et points bonus. Comme tout le système tourne, des planètes se rencontrent alors que tu n’aurais jamais pu les atteindre directement. Mais attention : si une planète reste trop longtemps hors de l’anneau, le système est plein.\n\nALBUM DES PLANÈTES\nChaque nouveau corps céleste rejoint ton album, avec une image et un fait court et fascinant : pourquoi Mars est-elle rouge ? Combien de Terres tiennent dans Jupiter ? Trouveras-tu les douze ?\n\nDEUX MODES DE JEU\n• Système solaire : empile tout autour, avec une gravité vers le centre et une rotation lente\n• Classique : les planètes tombent d’en haut dans un bocal\n\nET AUSSI\n• Des planètes sympas avec des visages – elles ont peur quand ça se resserre\n• Petit tutoriel lors de ta première partie\n• Un record par mode\n• Quand tout est plein, fais de la place une fois – avec une vidéo facultative\n• 13 langues\n• Joue hors ligne, sans connexion Internet\n• Aucun compte requis\n• Supprime les pubs avec un achat unique\n• Son et vibrations, tous deux désactivables"
+  },
+  "appstore": {
+    "name": "Fusion Planètes",
+    "subtitle": "Lance, fusionne, découvre",
+    "keywords": "planètes,espace,soleil,fusion,physique,puzzle,casse-tête,hors ligne,lune,terre,jupiter,saturne",
+    "promotionalText": "Un système solaire qui tourne : lance des planètes depuis le bord vers le Soleil, fusionne les identiques et collectionne les douze corps célestes dans ton album.",
+    "description": "Au centre brille le Soleil, autour tourne lentement ton système solaire – et c’est toi qui y lances les planètes.\n\nTouche le bord : de là, la planète file vers le Soleil et s’arrête contre lui ou contre d’autres planètes. Quand deux identiques se rencontrent, elles fusionnent en la suivante, plus grande : la poussière d’étoiles devient comète, la comète un astéroïde, puis viennent Lune, Mercure, Mars, Vénus, Terre, Neptune, Saturne et Jupiter. Et deux Jupiter ? Ils deviennent un Soleil – avec éclair de lumière, onde de choc et points bonus. Comme tout le système tourne, des planètes se rencontrent alors que tu n’aurais jamais pu les atteindre directement. Mais attention : si une planète reste trop longtemps hors de l’anneau, le système est plein.\n\nALBUM DES PLANÈTES\nChaque nouveau corps céleste rejoint ton album, avec une image et un fait court et fascinant : pourquoi Mars est-elle rouge ? Combien de Terres tiennent dans Jupiter ? Trouveras-tu les douze ?\n\nDEUX MODES DE JEU\n• Système solaire : empile tout autour, avec une gravité vers le centre et une rotation lente\n• Classique : les planètes tombent d’en haut dans un bocal\n\nET AUSSI\n• Des planètes sympas avec des visages – elles ont peur quand ça se resserre\n• Petit tutoriel lors de ta première partie\n• Un record par mode\n• Quand tout est plein, fais de la place une fois – avec une vidéo facultative\n• 13 langues\n• Joue hors ligne, sans connexion Internet\n• Aucun compte requis\n• Supprime les pubs avec un achat unique\n• Son et vibrations, tous deux désactivables"
+  }
+}

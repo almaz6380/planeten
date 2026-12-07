@@ -1,0 +1,22 @@
+{
+  "storeCodes": {
+    "play": [
+      "tr-TR"
+    ],
+    "appstore": [
+      "tr"
+    ]
+  },
+  "play": {
+    "title": "Gezegen Füzyonu: Güneş Sistemi",
+    "shortDescription": "Dönen bir güneş sistemine gezegen fırlat, aynı olanları birleştirip Güneş yap!",
+    "fullDescription": "Ortada Güneş parlıyor, etrafında güneş sistemin yavaşça dönüyor – ve gezegenleri içeri sen fırlatıyorsun.\n\nKenara dokun: Gezegen oradan Güneş’e doğru uçar ve ona ya da diğer gezegenlere yaslanıp kalır. İki aynı gezegen buluşunca bir sonraki büyük gök cismine dönüşür: Yıldız tozu kuyruklu yıldız olur, kuyruklu yıldız asteroit, ardından Ay, Merkür, Mars, Venüs, Dünya, Neptün, Satürn ve Jüpiter gelir. Peki iki Jüpiter? Onlar bir Güneş’e dönüşür – ışık parlaması, şok dalgası ve bonus puanlarla. Bütün sistem döndüğü için asla doğrudan ulaşamayacağın gezegenler bir araya gelir. Ama dikkat: Bir gezegen halkanın dışında çok uzun kalırsa sistem dolmuş demektir.\n\nGEZEGEN ALBÜMÜ\nHer yeni gök cismi resmi ve kısa, ilginç bir bilgiyle albümüne eklenir: Mars neden kırmızı? Jüpiter’e kaç Dünya sığar? On ikisini de bulabilecek misin?\n\nİKİ OYUN MODU\n• Güneş Sistemi: Her yöne yığ, yerçekimi merkeze çeker ve sistem yavaşça döner\n• Klasik: Gezegenler yukarıdan bir kavanoza düşer\n\nAYRICA\n• Yüzü olan sevimli gezegenler – yer daralınca korkarlar\n• İlk turda kısa bir eğitim\n• Her mod için ayrı rekor\n• Her yer dolunca bir kez yer aç – isteğe bağlı bir videoyla\n• 13 dil\n• Çevrimdışı oynanır, internet bağlantısı gerekmez\n• Hesap gerekmez\n• Reklamları tek seferlik bir satın alımla kaldır\n• Ses ve titreşim, ikisi de kapatılabilir"
+  },
+  "appstore": {
+    "name": "Gezegen Füzyonu: Güneş Sistemi",
+    "subtitle": "Fırlat, birleştir, keşfet",
+    "keywords": "gezegen,uzay,güneş,birleştirme,fizik,bulmaca,puzzle,casual,çevrimdışı,ay,dünya,jüpiter,satürn,yıldız",
+    "promotionalText": "Dönen bir güneş sistemi: Gezegenleri kenardan Güneş’e doğru fırlat, aynı olanları birleştir ve on iki gök cisminin hepsini albümünde topla.",
+    "description": "Ortada Güneş parlıyor, etrafında güneş sistemin yavaşça dönüyor – ve gezegenleri içeri sen fırlatıyorsun.\n\nKenara dokun: Gezegen oradan Güneş’e doğru uçar ve ona ya da diğer gezegenlere yaslanıp kalır. İki aynı gezegen buluşunca bir sonraki büyük gök cismine dönüşür: Yıldız tozu kuyruklu yıldız olur, kuyruklu yıldız asteroit, ardından Ay, Merkür, Mars, Venüs, Dünya, Neptün, Satürn ve Jüpiter gelir. Peki iki Jüpiter? Onlar bir Güneş’e dönüşür – ışık parlaması, şok dalgası ve bonus puanlarla. Bütün sistem döndüğü için asla doğrudan ulaşamayacağın gezegenler bir araya gelir. Ama dikkat: Bir gezegen halkanın dışında çok uzun kalırsa sistem dolmuş demektir.\n\nGEZEGEN ALBÜMÜ\nHer yeni gök cismi resmi ve kısa, ilginç bir bilgiyle albümüne eklenir: Mars neden kırmızı? Jüpiter’e kaç Dünya sığar? On ikisini de bulabilecek misin?\n\nİKİ OYUN MODU\n• Güneş Sistemi: Her yöne yığ, yerçekimi merkeze çeker ve sistem yavaşça döner\n• Klasik: Gezegenler yukarıdan bir kavanoza düşer\n\nAYRICA\n• Yüzü olan sevimli gezegenler – yer daralınca korkarlar\n• İlk turda kısa bir eğitim\n• Her mod için ayrı rekor\n• Her yer dolunca bir kez yer aç – isteğe bağlı bir videoyla\n• 13 dil\n• Çevrimdışı oynanır, internet bağlantısı gerekmez\n• Hesap gerekmez\n• Reklamları tek seferlik bir satın alımla kaldır\n• Ses ve titreşim, ikisi de kapatılabilir"
+  }
+}

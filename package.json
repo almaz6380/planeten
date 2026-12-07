@@ -1,0 +1,33 @@
+{
+  "name": "planeten",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "node --experimental-strip-types --test src/spiel/*.test.ts src/lib/*.test.ts",
+    "bot": "node --experimental-strip-types scripts/bot.ts",
+    "ui": "node tests/ui.test.mjs",
+    "app:bilder": "node scripts/app-bilder.mjs",
+    "store:texte": "python3 scripts/store-texte.py",
+    "store:bilder": "node scripts/store-bilder.mjs",
+    "rechtstexte": "python3 scripts/rechtstexte.py"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^8.1.0",
+    "@capacitor-community/in-app-review": "^8.0.0",
+    "@capacitor/android": "^8.5.2",
+    "@capacitor/core": "^8.5.2",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.5.2",
+    "@revenuecat/purchases-capacitor": "^13.7.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.2",
+    "playwright": "^1.56.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1"
+  }
+}

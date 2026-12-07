@@ -1,0 +1,24 @@
+{
+  "storeCodes": {
+    "play": [
+      "en-US",
+      "en-GB"
+    ],
+    "appstore": [
+      "en-US",
+      "en-GB"
+    ]
+  },
+  "play": {
+    "title": "Planet Fusion: Solar System",
+    "shortDescription": "Throw planets into a spinning solar system – merge matching ones into a sun!",
+    "fullDescription": "The sun shines in the middle, your solar system slowly turns around it – and you throw the planets in.\n\nTap the edge: from there the planet flies towards the sun and settles against it or against other planets. When two of the same meet, they merge into the next bigger one: stardust becomes a comet, the comet an asteroid, then Moon, Mercury, Mars, Venus, Earth, Neptune, Saturn and Jupiter. And two Jupiters? They turn into a sun – with a flash of light, a shock wave and bonus points. Because the whole system turns, planets meet that you could never have reached directly. But watch out: if a planet stays outside the ring for too long, the system is full.\n\nPLANET ALBUM\nEvery new celestial body goes into your album, with a picture and a short, fascinating fact: Why is Mars red? How many Earths fit into Jupiter? Can you find all twelve?\n\nTWO GAME MODES\n• Solar System: stack all the way around, with gravity pulling to the centre and a slow spin\n• Classic: planets drop from the top into a jar\n\nALSO\n• Friendly planets with faces – they get scared when it gets tight\n• Short tutorial in your first round\n• A high score for each mode\n• When everything is full, make room once – with an optional video\n• 13 languages\n• Plays offline, no internet connection needed\n• No account needed\n• Remove ads with a one-time purchase\n• Sound and haptics, both can be switched off"
+  },
+  "appstore": {
+    "name": "Planet Fusion: Solar System",
+    "subtitle": "Throw, merge, discover",
+    "keywords": "planets,space,sun,merge,physics,puzzle,casual,offline,moon,earth,jupiter,saturn,stars,galaxy",
+    "promotionalText": "A solar system that spins: throw planets from the edge towards the sun, merge matching ones and collect all twelve celestial bodies in your album.",
+    "description": "The sun shines in the middle, your solar system slowly turns around it – and you throw the planets in.\n\nTap the edge: from there the planet flies towards the sun and settles against it or against other planets. When two of the same meet, they merge into the next bigger one: stardust becomes a comet, the comet an asteroid, then Moon, Mercury, Mars, Venus, Earth, Neptune, Saturn and Jupiter. And two Jupiters? They turn into a sun – with a flash of light, a shock wave and bonus points. Because the whole system turns, planets meet that you could never have reached directly. But watch out: if a planet stays outside the ring for too long, the system is full.\n\nPLANET ALBUM\nEvery new celestial body goes into your album, with a picture and a short, fascinating fact: Why is Mars red? How many Earths fit into Jupiter? Can you find all twelve?\n\nTWO GAME MODES\n• Solar System: stack all the way around, with gravity pulling to the centre and a slow spin\n• Classic: planets drop from the top into a jar\n\nALSO\n• Friendly planets with faces – they get scared when it gets tight\n• Short tutorial in your first round\n• A high score for each mode\n• When everything is full, make room once – with an optional video\n• 13 languages\n• Plays offline, no internet connection needed\n• No account needed\n• Remove ads with a one-time purchase\n• Sound and haptics, both can be switched off"
+  }
+}
