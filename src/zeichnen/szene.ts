@@ -156,7 +156,10 @@ export function malPartie(c: Ctx, p: Partie, lage: Lage, dpr: number, zeit: numb
     malPlanet(c, st, s.x, s.y + (p.modus === 'glas' ? schweb : 0), r, px, { zeit });
   }
 
+  // Im Glas: Saturns Ring darf nicht durch die Glaswand ragen (die Physik kennt nur den Kreis).
+  if (p.modus === 'glas') { c.save(); c.beginPath(); c.rect(-3, -400, GLAS.B + 6, GLAS.H + 403); c.clip(); }
   for (const k of p.koerper) malPlanet(c, k.stufe, k.x, k.y, k.r, px, { dreh: k.dreh, id: k.id, angst: k.ueber > 0, zeit });
+  if (p.modus === 'glas') c.restore();
   fx.zeichne(c);
   if (p.modus === 'glas') malGlasVorne(c);
   c.restore();

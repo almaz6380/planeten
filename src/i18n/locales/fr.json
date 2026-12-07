@@ -50,6 +50,7 @@
   "einst.aus": "Non",
   "kauf.titel": "Retirer les pubs",
   "kauf.text": "Un seul achat : plus de bannières ni de pubs entre les parties. La vidéo facultative reste.",
+  "kauf.kurz": "Achat unique, sans pub pour toujours.",
   "kauf.knopf": "Acheter pour {{preis}}",
   "kauf.knopfOhnePreis": "Acheter",
   "kauf.danke": "Merci ! Les pubs ont disparu.",

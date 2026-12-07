@@ -50,6 +50,7 @@
   "einst.aus": "オフ",
   "kauf.titel": "広告を消す",
   "kauf.text": "1回買うだけで、バナーもラウンド間の広告もなくなるよ。自分で選ぶ動画はそのまま使えるよ。",
+  "kauf.kurz": "一度の購入で広告がずっと消えます。",
   "kauf.knopf": "{{preis}}で購入",
   "kauf.knopfOhnePreis": "購入",
   "kauf.danke": "ありがとう！広告が消えたよ。",

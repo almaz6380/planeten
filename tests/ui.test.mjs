@@ -146,6 +146,7 @@ await warte(200);
 await page.tap('.einst-knopf');
 await warte(300);
 await bild('09-einstellungen');
+pruefe(!(await page.isVisible('.werbe-einst')), 'Werbe-Einstellungen nur, wo es sie gibt (nicht im Browser)');
 await page.locator('.schalter').first().tap();
 pruefe((await app(() => JSON.parse(localStorage.getItem('pl_ton')))) === false, 'Ton lässt sich ausschalten und bleibt gespeichert');
 await page.locator('.schalter').first().tap();

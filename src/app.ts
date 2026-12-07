@@ -20,6 +20,7 @@ import { aufBannerHoehe, einwilligungAendern, einwilligungAenderbar, menueSichtb
 import { kaeufeWiederherstellen, kaufMoeglich, preisHolen, werbefreiPruefen, werbungEntfernen } from './lib/kauf.ts';
 import { vielleichtUmBewertungBitten } from './lib/bewertung.ts';
 import { version } from '../package.json';
+import { Capacitor } from '@capacitor/core';
 
 export type Zustand = 'menue' | 'album' | 'einst' | 'kauf' | 'spiel' | 'pause' | 'ende';
 const MENUE_ZUSTAENDE: readonly Zustand[] = ['menue', 'album', 'einst', 'kauf'];
@@ -481,6 +482,23 @@ export function startApp() {
   void starteWerbung().then(() => { if (zustand === 'menue') menueSichtbar(true); });
   void werbefreiPruefen().then((frei) => { if (frei) { werbefrei = true; if (zustand === 'menue') zeige('menue'); } });
   requestAnimationFrame(bild);
+  void zurueckTaste();
+}
+
+/**
+ * Android-Zuruecktaste: Ohne eigenen Hoerer schliesst sie die App, auch mitten
+ * im Spiel. So fuehrt sie Schritt fuer Schritt zurueck und schliesst erst im Menue.
+ */
+async function zurueckTaste() {
+  if (!Capacitor.isNativePlatform()) return;
+  const { App } = await import('@capacitor/app');
+  await App.addListener('backButton', () => {
+    if (zustand === 'spiel') pause();
+    else if (zustand === 'pause') weiter();
+    else if (zustand === 'ende') endeVerlassen(false);
+    else if (zustand === 'menue') void App.exitApp();
+    else zeige('menue');
+  });
 }
 
 // Zugriff fuer Tests und Bild-Skripte (scripts/*.mjs, tests/ui.test.mjs)

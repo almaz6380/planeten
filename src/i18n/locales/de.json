@@ -50,6 +50,7 @@
   "einst.aus": "Aus",
   "kauf.titel": "Werbung entfernen",
   "kauf.text": "Einmal kaufen: keine Banner und keine Werbung zwischen den Runden. Das freiwillige Video bleibt.",
+  "kauf.kurz": "Einmal kaufen, für immer ohne Werbung.",
   "kauf.knopf": "Für {{preis}} kaufen",
   "kauf.knopfOhnePreis": "Kaufen",
   "kauf.danke": "Danke! Die Werbung ist weg.",

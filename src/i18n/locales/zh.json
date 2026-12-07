@@ -50,6 +50,7 @@
   "einst.aus": "关",
   "kauf.titel": "移除广告",
   "kauf.text": "一次购买：不再有横幅，局与局之间也没有广告。自愿观看的视频仍然保留。",
+  "kauf.kurz": "一次购买，永久无广告。",
   "kauf.knopf": "{{preis}} 购买",
   "kauf.knopfOhnePreis": "购买",
   "kauf.danke": "谢谢！广告已经没有了。",

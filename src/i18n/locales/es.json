@@ -50,6 +50,7 @@
   "einst.aus": "No",
   "kauf.titel": "Quitar anuncios",
   "kauf.text": "Compra una vez: sin banners ni anuncios entre partidas. El vídeo opcional se queda.",
+  "kauf.kurz": "Compra una vez, sin anuncios para siempre.",
   "kauf.knopf": "Comprar por {{preis}}",
   "kauf.knopfOhnePreis": "Comprar",
   "kauf.danke": "¡Gracias! Ya no hay anuncios.",

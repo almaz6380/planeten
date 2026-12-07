@@ -50,6 +50,7 @@
   "einst.aus": "Off",
   "kauf.titel": "Remove ads",
   "kauf.text": "Buy once: no banners and no ads between rounds. The optional video stays.",
+  "kauf.kurz": "Buy once, no ads forever.",
   "kauf.knopf": "Buy for {{preis}}",
   "kauf.knopfOhnePreis": "Buy",
   "kauf.danke": "Thank you! The ads are gone.",

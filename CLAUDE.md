@@ -1,49 +1,64 @@
-# CLAUDE.md – „Planeten-Fusion“
+# CLAUDE.md – „Planeten-Fusion“ (App für App Store und Google Play)
 
-Der User ist kein Programmierer, schreibt kurz auf Deutsch und arbeitet **nur am Handy**. Antworten auf Deutsch, ohne
-Fachbegriffe, Ergebnisse als Bilder im Chat. Immer ehrlich sagen, was nur im simulierten Handy geprüft ist.
+Der User (Josef) ist kein Programmierer, schreibt kurz auf Deutsch und arbeitet **nur am Handy**. Antworten auf
+Deutsch, ohne Fachbegriffe, Ergebnisse als Bilder im Chat. Immer ehrlich sagen, was nur im simulierten Handy geprüft
+ist und was auf einem echten Gerät noch nie lief.
 
 ## Worum es geht
-Ein eigenes Verschmelz-Spiel mit Planeten. Anstoß war ein Video des Users mit der Vorschau eines bekannten
-Frucht-Verschmelz-Spiels. Übernommen ist nur die **Spielidee**. Früchte, Namen, Grafiken und Töne des Originals sind
-tabu. Der User hat sich am 07.12.2026 für **Planeten** als Thema entschieden.
+Ein eigenes Verschmelz-Spiel mit Planeten. Anstoß war ein Video des Users mit einem bekannten Frucht-Verschmelz-Spiel.
+Übernommen ist nur die **Spielidee**. Früchte, Namen, Grafiken und Töne des Originals sind tabu, auch in Store-Texten.
+Seit 07.12.2026 wird daraus eine richtige App nach dem Vorbild **LoonPop** (`almaz6380/Loonpop`).
 
-**Zuhause:** Repo `almaz6380/planeten` (öffentlich, Branch `main`, GitHub Pages unter
-`https://almaz6380.github.io/planeten/`). Entstanden im Repo `almaz6380/brainstorm`, Ordner `planeten/`.
+- **Hauptmodus „Sonnensystem“**: Sonne in der Mitte, Wurf vom Rand, Schwerkraft zur Mitte, das System dreht sich.
+- **„Klassisch“**: das ursprüngliche Glas.
+- Album mit 12 Himmelskörpern und Fakten, Anleitung in der ersten Runde je Modus, Rekord je Modus.
+- Werbung (AdMob: Banner im Menü, Vollbild nach jeder 3. Runde, freiwilliges Video „Platz schaffen“) und der Kauf
+  „Werbung entfernen“ (RevenueCat, `planeten_no_ads`, Entitlement `no_ads`), schon in Version 1.0.
+- 13 Sprachen wie LoonPop: de, en, es, fr, it, pt, tr, pl, ru, ja, ko, zh, ar (Arabisch von rechts nach links).
 
 ## Feste Regeln
-- **Eine Datei:** Das Spiel bleibt in `index.html`. Keine Bibliotheken, kein Build-Tool, keine Server, keine Schlüssel,
-  keine Kosten, keine Werbung, kein echtes Geld.
-- **Wiederholbar:** Zwischen `/* SIM-START */` und `/* SIM-END */` steht kein `Math.random`, kein `Date`, kein DOM,
-  nur `mulberry32`. `tests/sim.test.js` liest genau diesen Block und bricht bei Verstößen ab. Marker stehen lassen.
-- Deutsch für Texte, Kommentare und Commits. Handy zuerst, Hochformat. `localStorage` (Präfix `pl_`) in try/catch.
-- Alle Grafiken werden im Code gezeichnet (`malTextur`, `malGesicht`, `malRing`). Fremde Bilder brauchen einen
-  Herkunftsnachweis.
-- Nach Änderungen an `index.html`, `manifest.webmanifest` oder den Symbolen die `VERSION` in `sw.js` erhöhen,
-  sonst sehen Handys mit installierter App die alte Fassung.
+- **Branches:** gearbeitet wird auf `claude/app`. `main` ist die öffentliche Webseite: Merge nach `main` und jeder
+  Store-Schritt (Upload, Einreichen, Workflows ohne Trockenlauf) **nur nach ausdrücklichem „ja“ des Users**.
+- **Keine Geheimnisse ins Repo** (öffentlich!). Signier-Schlüssel, Passwörter, `.p8`, Keystore nur als GitHub-Secrets.
+  RevenueCat-SDK-Schlüssel und AdMob-IDs sind öffentlich und dürfen in den Code.
+- **Nie die eigenen echten Anzeigen ansehen oder antippen** (AdMob sperrt sonst das Konto).
+- **Spielkern wiederholbar:** In `src/spiel/` kein DOM, kein `Math.random`, kein `Date`. Nur `mulberry32`, fester
+  Schritt 1/120 s mit 4 Unterschritten. Die Tests prüfen Wiederholbarkeit.
+- Alle Texte über `t()` aus `src/i18n/locales/*.json`, nie fest im Code. Neue Schlüssel in **allen 13** Dateien;
+  `src/lib/sprache.test.ts` prüft das.
+- Alle Grafiken werden im Code gezeichnet (`src/zeichnen/`). Schrift Fredoka (OFL) liegt offline in `src/schrift/`.
+- `localStorage` nur über `src/lib/speicher.ts` (Präfix `pl_`, in try/catch).
+- Capacitor-Plugins nie `await`en oder aus einer async-Funktion zurückgeben (Proxy, `.then` löst nie auf);
+  nur in einer Hülle `{ AdMob }` bzw. `{ Purchases }` weiterreichen (Falle aus Anigosha).
+- Commits auf Deutsch.
 
-## Aufbau von `index.html`
-| Teil | Inhalt |
+## Aufbau
+| Ordner/Datei | Inhalt |
 | --- | --- |
-| `K` | Maße und Stellschrauben: Behälter 360 × 540, Linie bei 104, Schwerkraft, Wartezeit 0,5 s, Grenze 2 s |
-| `STUFEN` | 11 Himmelskörper mit Radius (12 bis 90) und Punkten (Dreieckszahlen) |
-| `Spiel` | Physik und Regeln: `drop(x)`, `step()` (1/120 s, 4 Unterschritte, 2 Durchgänge), `fusion()`, `pruefeLinie()` |
-| Darstellung | Planetenbilder werden je Größe einmal gemalt und zwischengespeichert, Licht und Gesicht drehen nicht mit |
-| `app` | Ablauf: `demo` (Vorschau-Spiel hinter dem Startbild), `spiel`, `ende` |
-| `window.PF` | Zugriff für Tests: `K`, `STUFEN`, `Spiel`, `app`, `weltZuBild`, `malIcon` |
+| `src/spiel/` | `partie.ts` (Kern: Stöße, Verschmelzen, Grenze, „Platz schaffen“), `glas.ts`, `system.ts`, `stufen.ts`, `bot.ts`, Tests |
+| `src/zeichnen/` | `planeten.ts` (Planeten mit Gesicht, zwischengespeichert), `szene.ts` (Himmel, Spielfeld, Effekte, Anzeigen), `icon.ts` (App-Symbol, Startbild) |
+| `src/ui/` | DOM-Helfer, kleine Bilder für Menü und Album |
+| `src/app.ts` | Ablauf: Menü (mit laufendem System dahinter), Spiel, Pause, Ende, Album, Einstellungen, Kauf |
+| `src/lib/` | Speicher, Fortschritt, Ton, Vibration, Werbung, Werbetakt, Kauf, Bewertung, Sprache |
+| `public/` | Impressum, Datenschutz, Web-Manifest, Service Worker, Web-Symbole |
+| `android/`, `ios/` | Capacitor-Projekte (nur Hochformat, nur iPhone, ATT in `SceneDelegate.swift`) |
+| `scripts/` | Bilder, Store-Texte, Store-Bilder, Rechtstexte, Upload zu Apple und Google (aus LoonPop) |
+| `.github/workflows/` | `pages.yml` (Webseite), `android-release.yml`, `ios-release.yml`, `app-store.yml`, `play-eintrag.yml` |
+| `docs/store.md` | Was nur der User tun kann, mit allen Antworten für die Formulare |
+| `window.PF` | Zugriff für Tests und Bild-Skripte (`app`, `malIcon`, `malStartbild`, …) |
 
-## Dateien
-| Datei | Inhalt |
-| --- | --- |
-| `index.html` | Das ganze Spiel |
-| `manifest.webmanifest`, `icons/`, `sw.js` | Ablegen auf dem Startbildschirm, offline spielbar |
-| `werkzeug/baue-icons.js` | Malt die Symbole mit der Zeichenfunktion des Spiels |
-| `tests/sim.test.js` | Regeln und Physik ohne Browser |
-| `tests/ui.test.js` | Simuliertes iPhone, Bilder in `tests/screenshots/` (nicht im Repo) |
+## Befehle
+- `npm test`: Spielkern beider Modi, Werbetakt, Bewertung, Sprachen, Store-Textlängen.
+- `npm run build`, dann `npm run ui`: simuliertes iPhone (Playwright), Bilder in `tests/screenshots/`.
+- `npm run app:bilder`, `npm run store:bilder` (beide nach `npm run build`), `npm run store:texte`, `npm run rechtstexte`.
+- ⚠ Im Cloud-Container passt die Playwright-Version nicht zum vorinstallierten Chromium; `scripts/browser.mjs`
+  nimmt dann `/opt/pw-browsers/…`. Nicht `playwright install` aufrufen.
 
-## Stand
-- Fertig: Spiel, Vorschau-Spiel hinter dem Startbild, Effekte, Töne, Vibration, Rekord, Ton-Schalter, Offline.
-- Gemessen (`sim.test.js`): Wer zufällig wirft, schafft im Schnitt etwa 155 Würfe, ein einfacher Bot etwa 220.
-- **Auf einem echten Handy lief das Spiel noch nie.** Offen: Wie fühlt es sich dort an (Tempo, Größe, Schwierigkeit)?
-- Ideen für später (nicht gebaut): Spieleseite mit Vorschau-Kacheln für alle Spiele, Tages-Herausforderung, Joker
-  (z. B. ein schwarzes Loch, das einen Planeten schluckt), Rangliste.
+## Stellschrauben (gemessen mit dem Bot)
+- Sonnensystem: Sonne 34, Gefahrenring 236, Startring 258, Drehung 0,1 rad/s, eigene kleinere Radien für die großen
+  Stufen. Zufällig geworfen ~102 Würfe, gezielt ~172 (`src/spiel/system.test.ts`).
+- Glas: 360 × 540, Linie 104. Zufällig ~155 Würfe, gezielt ~220.
+- Werbung: Vollbild frühestens nach jeder 3. Runde und 90 s Abstand, nie im Spiel; Banner nur im Menü.
+
+## Stand und offene Punkte
+Siehe `UEBERGABE.md`.
