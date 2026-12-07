@@ -1,5 +1,6 @@
 // Kleine Helfer fuer die Oberflaeche (ohne Framework).
 import album from '../bilder/sym-album.webp';
+import haus from '../bilder/sym-haus.webp';
 import nochmal from '../bilder/sym-nochmal.webp';
 import pause from '../bilder/sym-pause.webp';
 import stern from '../bilder/sym-stern.webp';
@@ -32,6 +33,7 @@ export const ICON = {
   stern: bild(stern),
   video: bild(video),
   neu: bild(nochmal),
+  haus: bild(haus),
 };
 
 /** Kurze Meldung unten, verschwindet von selbst. */

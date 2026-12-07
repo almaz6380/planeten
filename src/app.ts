@@ -352,7 +352,7 @@ function pauseKarte() {
       el('h2', { class: 'titel' }, t('pause.titel')),
       knopf(t('pause.weiter'), 'haupt weiter', weiter),
       knopf(mitIcon(ICON.neu, t('pause.neu')), 'neu', () => starte(modus)),
-      knopf(t('pause.menue'), 'zum-menue', zumMenue),
+      knopf(mitIcon(ICON.haus, t('pause.menue')), 'zum-menue', zumMenue),
       el('div', { class: 'zeile' },
         schalter(t('einst.ton'), tonAn, setzeTon),
         schalter(t('einst.vibration'), haptik.vibrationAn, haptik.setzeVibration))));
@@ -376,7 +376,7 @@ function endeKarte() {
     kinder.push(b, el('p', { class: 'leise' }, t('ende.platzInfo')));
   }
   kinder.push(el('div', { class: 'zeile' },
-    knopf(t('ende.menue'), 'zum-menue', () => endeVerlassen(false)),
+    knopf(mitIcon(ICON.haus, t('ende.menue')), 'zum-menue', () => endeVerlassen(false)),
     knopf(mitIcon(ICON.neu, t('ende.nochmal')), 'haupt nochmal', () => endeVerlassen(true))));
   return el('div', { class: 'schicht dunkel mitte ende' }, el('div', { class: 'karte' }, ...kinder));
 }

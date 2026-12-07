@@ -104,7 +104,7 @@ def main():
     for n in ('modus-system', 'modus-glas'):
         speichern(zuschneiden(freistellen(lade(n), False)), n, 256)
     # Symbole (goldene Kacheln)
-    for n in ('album', 'zahnrad', 'stern', 'pause', 'video', 'zurueck', 'nochmal'):
+    for n in ('album', 'zahnrad', 'stern', 'pause', 'video', 'zurueck', 'nochmal', 'haus'):
         speichern(zuschneiden(freistellen(lade(f'sym-{n}'), True), 0.0), f'sym-{n}', 160)
     # Geheimnis: nur die Kugel aus der Kachel, damit sie zu den Planeten passt
     g = lade('geheimnis').convert('RGB')
