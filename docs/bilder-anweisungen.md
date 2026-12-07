@@ -42,3 +42,9 @@ durchsichtigen Hintergrund. Den grünen Hintergrund schneidet Claude danach weg.
 
 ## 14 – App-Symbol
 > Gleicher Stil. Quadratisch 1:1. Das App-Symbol für dieses Spiel: eine lächelnde, leuchtende Sonne, um die zwei oder drei süße Planeten mit Gesichtern kreisen, auf tiefem, nachtblau-violettem Weltall. Das Bild ist bis an alle Ränder ausgefüllt: keine abgerundeten Ecken, kein Rahmen, kein Text. Das Wichtigste liegt in der Mitte, weil manche Handys die Ränder abschneiden.
+
+## Stand 07.12.2026
+Alle Bilder außer Nr. 11 (Haus) sind eingebaut. Für „Menü“ gibt es bisher kein Symbol.
+Neues Bild: als JPG mit passendem Namen nach `design/gemini/` legen, dann
+`python3 scripts/design-bilder.py` (und bei App-Symbol oder Hintergrund
+`npm run build && npm run app:bilder`).

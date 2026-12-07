@@ -26,7 +26,11 @@ Seit 07.12.2026 wird daraus eine richtige App nach dem Vorbild **LoonPop** (`alm
   Schritt 1/120 s mit 4 Unterschritten. Die Tests prüfen Wiederholbarkeit.
 - Alle Texte über `t()` aus `src/i18n/locales/*.json`, nie fest im Code. Neue Schlüssel in **allen 13** Dateien;
   `src/lib/sprache.test.ts` prüft das.
-- Alle Grafiken werden im Code gezeichnet (`src/zeichnen/`). Schrift Fredoka (OFL) liegt offline in `src/schrift/`.
+- Planeten, Spielfeld und Effekte werden im Code gezeichnet (`src/zeichnen/`). Hintergrund, Knopfbilder, die
+  goldenen Symbole, die Geheimnis-Kugel im Album und das App-Symbol stammen von Gemini (der User erstellt sie,
+  Anweisungen in `docs/bilder-anweisungen.md`). Die Originale liegen in `design/gemini/`. `python3
+  scripts/design-bilder.py` schneidet den grünen Hintergrund frei und schreibt `src/bilder/*.webp`. Danach
+  `npm run app:bilder` für App-Symbol und Startbilder. Schrift Fredoka (OFL) liegt offline in `src/schrift/`.
 - `localStorage` nur über `src/lib/speicher.ts` (Präfix `pl_`, in try/catch).
 - Capacitor-Plugins nie `await`en oder aus einer async-Funktion zurückgeben (Proxy, `.then` löst nie auf);
   nur in einer Hülle `{ AdMob }` bzw. `{ Purchases }` weiterreichen (Falle aus Anigosha).
@@ -37,7 +41,8 @@ Seit 07.12.2026 wird daraus eine richtige App nach dem Vorbild **LoonPop** (`alm
 | --- | --- |
 | `src/spiel/` | `partie.ts` (Kern: Stöße, Verschmelzen, Grenze, „Platz schaffen“), `glas.ts`, `system.ts`, `stufen.ts`, `bot.ts`, Tests |
 | `src/zeichnen/` | `planeten.ts` (Planeten mit Gesicht, zwischengespeichert), `szene.ts` (Himmel, Spielfeld, Effekte, Anzeigen), `icon.ts` (App-Symbol, Startbild) |
-| `src/ui/` | DOM-Helfer, kleine Bilder für Menü und Album |
+| `src/ui/` | DOM-Helfer, Symbole (`ICON`), Bilder für Menü und Album |
+| `src/bilder/` | Aufbereitete Gemini-Bilder (WebP), erzeugt aus `design/gemini/` |
 | `src/app.ts` | Ablauf: Menü (mit laufendem System dahinter), Spiel, Pause, Ende, Album, Einstellungen, Kauf |
 | `src/lib/` | Speicher, Fortschritt, Ton, Vibration, Werbung, Werbetakt, Kauf, Bewertung, Sprache |
 | `public/` | Impressum, Datenschutz, Web-Manifest, Service Worker, Web-Symbole |

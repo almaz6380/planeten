@@ -13,7 +13,7 @@
 //
 // ⚠ Apple 4.3(a): Das erste Bild zeigt das drehende Sonnensystem, nicht das Glas.
 // ⚠ Nur iPhone-Bilder: TARGETED_DEVICE_FAMILY = 1, sonst verlangte Apple iPad-Bilder.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { browserStarten, seiteStarten } from './browser.mjs';
 
 const ALLE = ['de', 'en', 'es', 'fr', 'it', 'pt', 'tr', 'pl', 'ru', 'ja', 'ko', 'zh', 'ar'];
@@ -123,18 +123,20 @@ for (const [store, f] of Object.entries(FORMATE)) {
   await seite.goto(url + '?kaufvorschau');
   await seite.waitForFunction(() => window.PF);
   await seite.evaluate(() => document.fonts.ready);
-  const b64 = await seite.evaluate(() => {
+  const alsUrl = (f) => 'data:image/jpeg;base64,' + readFileSync(f).toString('base64');
+  const b64 = await seite.evaluate(async ([icon, hintergrund]) => {
+    const lade = (src) => new Promise((ok, fehler) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fehler; i.src = src; });
     const c = document.createElement('canvas'); c.width = 1024; c.height = 500;
     const g = c.getContext('2d');
-    PF.malStartbild(g, 1024, 500);
+    PF.malStartbild(g, 1024, 500, { icon: await lade(icon), hintergrund: await lade(hintergrund) });
     g.save(); g.translate(-170, 0); g.fillStyle = 'rgba(0,0,0,0)'; g.restore();
     g.font = '700 84px Fredoka, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    const v = g.createLinearGradient(260, 0, 770, 0);
-    v.addColorStop(0, '#ffd65a'); v.addColorStop(0.55, '#ff8fc8'); v.addColorStop(1, '#8fd3ff');
-    g.lineWidth = 10; g.strokeStyle = 'rgba(7,10,31,0.75)'; g.strokeText('Planeten-Fusion', 512, 410);
+    const v = g.createLinearGradient(0, 375, 0, 445);
+    v.addColorStop(0, '#fff7b8'); v.addColorStop(0.48, '#ffd84d'); v.addColorStop(1, '#f5a01f');
+    g.lineJoin = 'round'; g.lineWidth = 12; g.strokeStyle = '#1d2f86'; g.strokeText('Planeten-Fusion', 512, 414);
     g.fillStyle = v; g.fillText('Planeten-Fusion', 512, 410);
     return c.toDataURL('image/png').split(',')[1];
-  });
+  }, [alsUrl('design/gemini/icon.jpg'), alsUrl('design/gemini/hintergrund.jpg')]);
   mkdirSync('store-assets/play', { recursive: true });
   writeFileSync('store-assets/play/feature.png', Buffer.from(b64, 'base64'));
   await seite.evaluate(() => PF.app.zeige('kauf'));

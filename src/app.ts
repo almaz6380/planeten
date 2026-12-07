@@ -233,6 +233,12 @@ function knopf(text: string | Node, klasse: string, bei: () => void, attr: Recor
 function rundKnopf(icon: string, label: string, bei: () => void, klasse = '') {
   return el('button', { class: 'rund ' + klasse, 'aria-label': label, html: icon, onclick: () => { ton.klick(); bei(); } });
 }
+/** Knopfinhalt: goldene Kachel und Text (Text als Textknoten, nie als HTML). */
+function mitIcon(icon: string, text: string) {
+  const s = el('span', { class: 'mit-icon', html: icon });
+  s.append(el('span', {}, text));
+  return s;
+}
 function kopfzeile(titel: string, zurueck: () => void) {
   return el('div', { class: 'kopfzeile' }, rundKnopf(ICON.zurueck, t('allg.zurueck'), zurueck, 'spiegeln'), el('h2', { class: 'titel' }, titel), el('div', { class: 'platz' }));
 }
@@ -256,16 +262,20 @@ function menue() {
   const modusKnopf = (m: Modus, haupt: boolean) => {
     const r = rekord(m);
     return el('button', { class: 'modus' + (haupt ? ' haupt' : ''), 'data-modus': m, onclick: () => { ton.klick(); haptik.tippen(); starte(m); } },
-      m === 'system' ? systemBild(64) : glasBild(64),
+      m === 'system' ? systemBild() : glasBild(),
       el('div', {}, el('b', {}, t('modus.' + m)), el('span', {}, t('modus.' + m + '.info'))),
       el('i', { class: 'rekord' }, r > 0 ? t('menue.rekord', { n: zahl(r) }) : t('menue.neu')));
   };
   const leiste = el('div', { class: 'leiste' },
-    knopf(el('span', { html: ICON.album + t('menue.album'), class: 'mit-icon' }), 'album-knopf', () => zeige('album')),
-    knopf(el('span', { html: ICON.zahnrad + t('menue.einstellungen'), class: 'mit-icon' }), 'einst-knopf', () => zeige('einst')),
-    kaufMoeglich() && !werbefrei ? knopf(el('span', { html: ICON.stern + t('menue.werbefrei'), class: 'mit-icon' }), 'kauf-knopf', () => zeige('kauf')) : null);
-  return el('div', { class: 'schicht durch menue' },
-    el('div', { class: 'menue-kopf' }, el('h1', { class: 'titel verlauf' }, t('app.titel')), el('p', {}, t('menue.untertitel'))),
+    knopf(mitIcon(ICON.album, t('menue.album')), 'album-knopf hell', () => zeige('album')),
+    knopf(mitIcon(ICON.zahnrad, t('menue.einstellungen')), 'einst-knopf', () => zeige('einst')));
+  // „Werbefrei“ als goldene Kachel oben in der Ecke (nur in der App, solange nicht gekauft)
+  const kauf = kaufMoeglich() && !werbefrei
+    ? el('button', { class: 'eck-knopf kauf-knopf', 'aria-label': t('menue.werbefrei'), html: ICON.stern,
+      onclick: () => { ton.klick(); haptik.tippen(); zeige('kauf'); } }, el('small', {}, t('menue.werbefrei')))
+    : null;
+  return el('div', { class: 'schicht durch menue' }, kauf,
+    el('div', { class: 'menue-kopf' }, el('h1', { class: 'titel logo' }, t('app.titel')), el('p', {}, t('menue.untertitel'))),
     el('div', { class: 'luecke' }),
     el('div', { class: 'modi' }, modusKnopf('system', true), modusKnopf('glas', false)),
     leiste);
@@ -341,7 +351,7 @@ function pauseKarte() {
     el('div', { class: 'karte' },
       el('h2', { class: 'titel' }, t('pause.titel')),
       knopf(t('pause.weiter'), 'haupt weiter', weiter),
-      knopf(t('pause.neu'), 'neu', () => starte(modus)),
+      knopf(mitIcon(ICON.neu, t('pause.neu')), 'neu', () => starte(modus)),
       knopf(t('pause.menue'), 'zum-menue', zumMenue),
       el('div', { class: 'zeile' },
         schalter(t('einst.ton'), tonAn, setzeTon),
@@ -357,7 +367,7 @@ function endeKarte() {
     el('div', { class: 'groesster' }, planetBild(p.hoechste, 44, true), el('span', {}, t('ende.groesster', { name: t('stufe.' + p.hoechste) }))),
   ];
   if (p.platzMoeglich && videoMoeglich()) {
-    const b = knopf(el('span', { html: ICON.video + t('ende.platz'), class: 'mit-icon' }), 'video platz', async () => {
+    const b = knopf(mitIcon(ICON.video, t('ende.platz')), 'video platz', async () => {
       b.disabled = true;
       const r = await zeigeBelohnungsvideo();
       if (r === 'earned') platzGeschaffen();
@@ -367,7 +377,7 @@ function endeKarte() {
   }
   kinder.push(el('div', { class: 'zeile' },
     knopf(t('ende.menue'), 'zum-menue', () => endeVerlassen(false)),
-    knopf(t('ende.nochmal'), 'haupt nochmal', () => endeVerlassen(true))));
+    knopf(mitIcon(ICON.neu, t('ende.nochmal')), 'haupt nochmal', () => endeVerlassen(true))));
   return el('div', { class: 'schicht dunkel mitte ende' }, el('div', { class: 'karte' }, ...kinder));
 }
 

@@ -2,6 +2,7 @@
 // Anzeigen im Spiel. Liest den Spielzustand nur, aendert ihn nie (die Kamera
 // gehoert ins Zeichnen, nicht in die Physik; LoonPop, Falle 10).
 import type { Partie } from '../spiel/partie.ts';
+import hintergrundUrl from '../bilder/hintergrund.webp';
 import { GLAS } from '../spiel/glas.ts';
 import { SYSTEM, type System } from '../spiel/system.ts';
 import { SONNE, STUFEN } from '../spiel/stufen.ts';
@@ -84,8 +85,12 @@ export class Effekte {
 }
 
 // --- Hintergrund ---------------------------------------------------------------
+// Weltall-Bild aus design/gemini/hintergrund.jpg, bildfuellend; bis es geladen ist,
+// ein Verlauf in denselben Farben. Darueber funkeln ein paar Sterne.
 type Stern = { x: number; y: number; r: number; p: number; f: number };
 let himmel: HTMLCanvasElement | null = null, sterne: Stern[] = [], himmelGroesse = '';
+const himmelBild = typeof Image === 'undefined' ? null : new Image();
+if (himmelBild) { himmelBild.onload = () => { himmelGroesse = ''; }; himmelBild.src = hintergrundUrl; }
 
 export function malHimmel(c: Ctx, vw: number, vh: number, dpr: number, zeit: number) {
   const key = `${vw}x${vh}@${dpr}`;
@@ -93,25 +98,25 @@ export function malHimmel(c: Ctx, vw: number, vh: number, dpr: number, zeit: num
     himmelGroesse = key;
     const h = document.createElement('canvas'); h.width = Math.round(vw * dpr); h.height = Math.round(vh * dpr);
     const g = h.getContext('2d')!, W = h.width, H = h.height;
-    let gr = g.createLinearGradient(0, 0, 0, H);
-    gr.addColorStop(0, '#070a1f'); gr.addColorStop(0.6, '#11163d'); gr.addColorStop(1, '#1b1446');
+    const gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, '#1a1145'); gr.addColorStop(0.5, '#140f3a'); gr.addColorStop(1, '#1d1450');
     g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    for (const [x, y, r, farbe] of [[0.15, 0.22, 0.6, 'rgba(120,60,200,0.22)'], [0.9, 0.6, 0.55, 'rgba(30,140,200,0.16)'], [0.4, 0.95, 0.5, 'rgba(220,80,160,0.13)']] as const) {
-      gr = g.createRadialGradient(x * W, y * H, 0, x * W, y * H, r * Math.max(W, H));
-      gr.addColorStop(0, farbe); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    if (himmelBild?.complete && himmelBild.naturalWidth) {
+      const s = Math.max(W / himmelBild.naturalWidth, H / himmelBild.naturalHeight);
+      const bw = himmelBild.naturalWidth * s, bh = himmelBild.naturalHeight * s;
+      g.drawImage(himmelBild, (W - bw) / 2, (H - bh) / 2, bw, bh);
     }
     himmel = h;
     let z = 7; const zz = () => { z = (z * 9301 + 49297) % 233280; return z / 233280; };
     sterne = [];
-    for (let i = 0, n = Math.round((vw * vh) / 2400); i < n; i++) sterne.push({ x: zz() * vw, y: zz() * vh, r: 0.4 + zz() * 1.3, p: zz() * 6.3, f: 0.6 + zz() * 2 });
+    for (let i = 0, n = Math.round((vw * vh) / 7000); i < n; i++) sterne.push({ x: zz() * vw, y: zz() * vh, r: 0.4 + zz() * 1.1, p: zz() * 6.3, f: 0.6 + zz() * 2 });
   }
   c.setTransform(1, 0, 0, 1, 0, 0);
   if (himmel) c.drawImage(himmel, 0, 0);
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   c.fillStyle = '#fff';
   for (const s of sterne) {
-    c.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(zeit * s.f + s.p));
+    c.globalAlpha = 0.15 + 0.6 * (0.5 + 0.5 * Math.sin(zeit * s.f + s.p));
     c.beginPath(); c.arc(s.x, s.y, s.r, 0, 7); c.fill();
   }
   c.globalAlpha = 1;

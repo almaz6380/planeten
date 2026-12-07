@@ -34,8 +34,18 @@ export function malIcon(c: CanvasRenderingContext2D, px: number, o: { hintergrun
   c.restore();
 }
 
-/** Startbild (Splash) in beliebiger Groesse: Nachthimmel, Motiv in der Mitte, ohne Text. */
-export function malStartbild(c: CanvasRenderingContext2D, b: number, h: number) {
+/** Startbild: Weltall-Hintergrund und App-Symbol in der Mitte. Ohne Bilder (Tests)
+ * wird alles im Code gemalt. */
+export function malStartbild(c: CanvasRenderingContext2D, b: number, h: number, bilder?: { hintergrund: CanvasImageSource & { width: number; height: number }; icon: CanvasImageSource }) {
+  if (bilder) {
+    const hg = bilder.hintergrund, s = Math.max(b / hg.width, h / hg.height);
+    c.drawImage(hg, (b - hg.width * s) / 2, (h - hg.height * s) / 2, hg.width * s, hg.height * s);
+    const px = Math.min(b, h) * 0.42, x = (b - px) / 2, y = (h - px) / 2;
+    c.save(); c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = px * 0.08; c.shadowOffsetY = px * 0.03;
+    c.beginPath(); c.roundRect(x, y, px, px, px * 0.22); c.fillStyle = '#140f3a'; c.fill(); c.restore();
+    c.save(); c.beginPath(); c.roundRect(x, y, px, px, px * 0.22); c.clip(); c.drawImage(bilder.icon, x, y, px, px); c.restore();
+    return;
+  }
   const g = c.createLinearGradient(0, 0, 0, h);
   g.addColorStop(0, '#070a1f'); g.addColorStop(0.6, '#11163d'); g.addColorStop(1, '#1b1446');
   c.fillStyle = g; c.fillRect(0, 0, b, h);

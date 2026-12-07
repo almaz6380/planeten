@@ -1,10 +1,11 @@
-// Malt App-Symbol, Android-Symbole, Startbilder und die Symbole der Webseite mit
-// den Zeichenfunktionen des Spiels (window.PF.malIcon / malStartbild).
+// Schreibt App-Symbol, Android-Symbole, Startbilder und die Symbole der Webseite.
+// Vorlage: das Gemini-Bild design/gemini/icon.jpg, Startbild mit
+// design/gemini/hintergrund.jpg (window.PF.malStartbild).
 // Aufruf: npm run build && npm run app:bilder
 //
 // ⚠ Apple lehnt Symbole mit Alphakanal ab: Das 1024er wird danach mit Pillow
 // (python3) ohne Alpha gespeichert.
-import { mkdirSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
+import { mkdirSync, writeFileSync, existsSync, readdirSync, readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { browserStarten, seiteStarten } from './browser.mjs';
@@ -19,6 +20,11 @@ const page = await browser.newPage();
 await page.goto(url);
 await page.waitForFunction(() => window.PF);
 await page.evaluate(() => document.fonts.ready);
+const alsUrl = (f) => 'data:image/jpeg;base64,' + readFileSync(f).toString('base64');
+await page.evaluate(async ([icon, hintergrund]) => {
+  const lade = (src) => new Promise((ok, fehler) => { const i = new Image(); i.onload = () => ok(i); i.onerror = fehler; i.src = src; });
+  window.__bilder = { icon: await lade(icon), hintergrund: await lade(hintergrund) };
+}, [alsUrl('design/gemini/icon.jpg'), alsUrl('design/gemini/hintergrund.jpg')]);
 
 /** art: 'icon' | 'vorne' | 'hinten' | 'start'; maske: 'kreis' | 'eckig' | undefined */
 const malen = (art, b, h = b, maske) => page.evaluate(([art, b, h, maske]) => {
@@ -29,10 +35,11 @@ const malen = (art, b, h = b, maske) => page.evaluate(([art, b, h, maske]) => {
     if (maske === 'kreis') g.arc(b / 2, b / 2, b / 2, 0, 7); else g.roundRect(0, 0, b, b, b * 0.18);
     g.clip();
   }
-  if (art === 'icon') PF.malIcon(g, b);
-  else if (art === 'vorne') PF.malIcon(g, b, { hintergrund: false, rand: 0.2 });
-  else if (art === 'hinten') PF.malIcon(g, b, { motiv: false });
-  else PF.malStartbild(g, b, h);
+  // Android (adaptiv): Das ganze Bild liegt hinten, vorne bleibt leer. Das Handy zeigt
+  // nur die Mitte (72 von 108 dp); Sonne und Planeten liegen im Bild innerhalb davon.
+  if (art === 'icon' || art === 'hinten') g.drawImage(window.__bilder.icon, 0, 0, b, b);
+  else if (art === 'vorne') { /* durchsichtig */ }
+  else PF.malStartbild(g, b, h, window.__bilder);
   return c.toDataURL('image/png').split(',')[1];
 }, [art, b, h, maske]);
 const schreib = async (datei, art, b, h, maske) => {
