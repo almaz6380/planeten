@@ -90,18 +90,22 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
 
 ### 4. RevenueCat (app.revenuecat.com)
 
-1. Projekt `Planeten-Fusion`, Apps: App Store (`at.gallab.planeten`) und Play
+1. ✅ 07.12.2026 Projekt `Planet Fusion` (Play-App noch ohne Dienstkonto-JSON:
+   neue Schlüsseldatei für `play-upload@wellbooked-501311` anlegen und hochladen,
+   vor dem ersten echten Kauf), Apps: App Store (`at.gallab.planeten`) und Play
    Store (`at.gallab.planeten`, mit dem Dienstkonto wie bei LoonPop).
-2. Entitlement **`no_ads`**, Produkt **`planeten_no_ads`** (beide Stores) daran.
+2. ✅ Entitlement **`no_ads`**, Produkt **`planeten_no_ads`** (beide Stores) daran.
 3. Offering `default` (aktuell), Paket **Lifetime** mit beiden Produkten.
    ⚠ Fehlt das Android-Produkt im Offering, meldet die App `CONFIGURATION_ERROR`.
-4. Die beiden öffentlichen SDK-Schlüssel (`appl_…`, `goog_…`) als Repo-Secrets
+4. ✅ 07.12.2026 von Josef eingetragen: Die beiden öffentlichen SDK-Schlüssel (`appl_…`, `goog_…`) als Repo-Secrets
    `REVENUECAT_IOS_KEY` und `REVENUECAT_ANDROID_KEY` anlegen (sie dürfen auch an
    Claude, sie landen ohnehin im App-Paket).
 
 **Produkt „Werbung entfernen“:**
-- Apple: legt RevenueCat an („Create new product“), Preis, Texte, Länder und
-  Prüfungsbild setzt danach der Workflow `App Store` → `kauf`. Nicht
+- Apple: In RevenueCat ist `planeten_no_ads` angelegt und an `no_ads` gehängt
+  (07.12.2026, Status „Could not check“, weil es in ASC noch fehlt). In ASC legt
+  es der Workflow `App Store` → `kauf` selbst an, samt Preis, Texten, Ländern und
+  Prüfungsbild. Nicht
   verbrauchbar, 2,99 €. ⚠ Der Vertrag für kostenpflichtige Apps muss aktiv sein.
 - Google: ⚠ Google legt den Kauf erst an, wenn ein Build mit Kauf-Berechtigung
   hochgeladen ist. Also zuerst `Android Release` in den internen Test, dann

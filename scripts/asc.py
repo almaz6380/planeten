@@ -588,7 +588,18 @@ def kauf_einrichten(tok):
     treffer = [k for k in api(tok, f'apps/{aid}/inAppPurchasesV2?limit=50').get('data', [])
                if k['attributes'].get('productId') == KAUF_ID]
     if not treffer:
-        sys.exit(f'  Kein Kauf {KAUF_ID} in ASC — erst in RevenueCat „Create new product“.')
+        # RevenueCat legt das Produkt nur bei sich an („Could not check“, 07.12.2026),
+        # nicht in App Store Connect. Deshalb hier selbst anlegen.
+        if TROCKEN:
+            print(f'  Kein Kauf {KAUF_ID} in ASC — wuerde ihn jetzt anlegen (nicht verbrauchbar).')
+            return
+        res = api(tok, f'{V2}/inAppPurchases', 'POST', {'data': {
+            'type': 'inAppPurchases',
+            'attributes': {'name': 'Werbung entfernen', 'productId': KAUF_ID,
+                           'inAppPurchaseType': 'NON_CONSUMABLE', 'reviewNote': KAUF_NOTIZ},
+            'relationships': {'app': {'data': {'type': 'apps', 'id': aid}}}}})
+        treffer = [res['data']]
+        print(f'  Kauf {KAUF_ID} in ASC angelegt')
     kid = treffer[0]['id']
     a = treffer[0]['attributes']
     print(f'  Kauf {KAUF_ID}: {a.get("name")} · {a.get("inAppPurchaseType")} · {a.get("state")}')
