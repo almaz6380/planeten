@@ -15,9 +15,9 @@ Alles steckt in **einer einzigen `index.html`**, ohne Bibliotheken, Server, Schl
 
 ## Starten
 - Lokal: im Ordner `python3 -m http.server 8767`, dann `http://localhost:8767/` öffnen.
-- Online über GitHub Pages: im Repo unter *Settings → Pages* den Branch wählen, dann
-  `https://<user>.github.io/<repo>/planeten/` öffnen. Auf dem Handy über *Teilen → Zum Home-Bildschirm* wie eine App
-  ablegen. Danach läuft es auch ohne Internet.
+- Online: `https://almaz6380.github.io/planeten/` (Repo `almaz6380/planeten`, GitHub *Settings → Pages* → Branch
+  `main`, Ordner `/ (root)`). Auf dem Handy über *Teilen → Zum Home-Bildschirm* wie eine App ablegen. Danach läuft es
+  auch ohne Internet.
 
 ## Tests
 - `node tests/sim.test.js`: Regeln und Physik ohne Browser (Wiederholbarkeit, Verschmelzen, Sonne, Stabilität,

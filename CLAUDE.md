@@ -8,6 +8,9 @@ Ein eigenes Verschmelz-Spiel mit Planeten. Anstoß war ein Video des Users mit d
 Frucht-Verschmelz-Spiels. Übernommen ist nur die **Spielidee**. Früchte, Namen, Grafiken und Töne des Originals sind
 tabu. Der User hat sich am 07.12.2026 für **Planeten** als Thema entschieden.
 
+**Zuhause:** Repo `almaz6380/planeten` (öffentlich, Branch `main`, GitHub Pages unter
+`https://almaz6380.github.io/planeten/`). Entstanden im Repo `almaz6380/brainstorm`, Ordner `planeten/`.
+
 ## Feste Regeln
 - **Eine Datei:** Das Spiel bleibt in `index.html`. Keine Bibliotheken, kein Build-Tool, keine Server, keine Schlüssel,
   keine Kosten, keine Werbung, kein echtes Geld.
