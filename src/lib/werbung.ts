@@ -46,7 +46,11 @@ const TEST = {
 // (docs/store.md). Leer = dieser Block fehlt noch.
 export const LIVE = {
   ios: { banner: '', vollbild: '', rewarded: '' },
-  android: { banner: '', vollbild: '', rewarded: '' },
+  android: {
+    banner: 'ca-app-pub-8860791993288062/1851352189',
+    vollbild: 'ca-app-pub-8860791993288062/8855744231',
+    rewarded: 'ca-app-pub-8860791993288062/9346698823',
+  },
 };
 
 const nativ = Capacitor.isNativePlatform();
