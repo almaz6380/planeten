@@ -8,9 +8,9 @@
 //   • Freiwilliges Video „Platz schaffen“ im Ende-Fenster (Partie.platzSchaffen).
 //     Bleibt auch nach dem Kauf „Werbung entfernen“, weil es nur auf Wunsch laeuft.
 //
-// ⚠ MIT_TESTANZEIGEN steht auf true, bis die AdMob-Bloecke fuer Planeten-Fusion
-// angelegt und unten in LIVE eingetragen sind (docs/store.md, „Werbung“).
-// scripts/werbung-bereit.mjs laesst bis dahin keinen Upload zu Apple und keine
+// ⚠ MIT_TESTANZEIGEN bleibt true fuer den internen Test (eigene echte Anzeigen
+// waeren dort Gefahr fuer das Konto). Die echten Bloecke stehen unten in LIVE;
+// erst vor dem Release auf false stellen. scripts/werbung-bereit.mjs laesst bis dahin keinen Upload zu Apple und keine
 // Play-Produktion zu. Die eigenen Live-Anzeigen niemals ansehen oder anklicken:
 // Google wertet das als Betrug und sperrt im Zweifel das ganze Konto
 // (pub-8860791993288062), an dem auch Anigosha, LoonPop, MyPeak und WELLbooked haengen.
@@ -42,10 +42,13 @@ const TEST = {
   },
 };
 
-// Die echten Bloecke traegt Claude ein, sobald sie in AdMob angelegt sind
-// (docs/store.md). Leer = dieser Block fehlt noch.
+// Die echten Bloecke von „Planet Fusion“ in AdMob (angelegt 07.12.2026).
 export const LIVE = {
-  ios: { banner: '', vollbild: '', rewarded: '' },
+  ios: {
+    banner: 'ca-app-pub-8860791993288062/4094372145',
+    vollbild: 'ca-app-pub-8860791993288062/4415478334',
+    rewarded: 'ca-app-pub-8860791993288062/4447267922',
+  },
   android: {
     banner: 'ca-app-pub-8860791993288062/1851352189',
     vollbild: 'ca-app-pub-8860791993288062/8855744231',

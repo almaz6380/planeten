@@ -71,12 +71,13 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
 
 ### 3. AdMob (admob.google.com, dasselbe Konto wie LoonPop)
 
-1. Apps → App hinzufügen → **iOS** → „Ist die App in einem Store?“ Nein → Name
+1. ✅ (07.12.2026) Apps → App hinzufügen → **iOS** → „Ist die App in einem Store?“ Nein → Name
    `Planet Fusion` → App-ID kopieren (`ca-app-pub-…~…`).
 2. In dieser App **drei** Anzeigenblöcke: **Banner**, **Interstitial** und
    **Belohnt** („Platz schaffen“), je die ID kopieren (`ca-app-pub-…/…`).
 3. Dasselbe für **Android**.
-4. Die acht IDs (2 App-IDs + 6 Blöcke) an Claude schicken. Sie gehören nach
+4. ✅ 07.12.2026 erledigt: alle acht IDs (2 App-IDs + 6 Blöcke) eingetragen.
+   Früher: Die acht IDs an Claude schicken. Sie gehören nach
    `LIVE` in `src/lib/werbung.ts`, in `ios/App/App/Info.plist`
    (`GADApplicationIdentifier`) und `android/app/src/main/AndroidManifest.xml`.
    Dann `MIT_TESTANZEIGEN = false`. Bis dahin laufen Googles Testanzeigen, und
