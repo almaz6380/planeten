@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#070a1f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Planeten">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<title>Planeten-Fusion</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #070a1f; overflow: hidden; touch-action: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #fff; }
+  #cv { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+  #sicher { position: fixed; visibility: hidden; pointer-events: none;
+    padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  .rund { position: fixed; top: calc(env(safe-area-inset-top) + 12px); width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(170, 185, 255, .35); background: rgba(25, 32, 80, .7); color: #fff; font-size: 19px;
+    display: flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; }
+  #neuBtn { right: 12px; }
+  #tonBtn { right: 60px; }
+  .ueber { position: fixed; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+    padding: 0 16px calc(env(safe-area-inset-bottom) + 70px); background: linear-gradient(transparent 35%, rgba(5, 7, 25, .75)); }
+  .versteckt { display: none; }
+  .karte { width: 100%; max-width: 360px; text-align: center; padding: 22px 20px 20px; border-radius: 24px;
+    background: rgba(16, 22, 62, .82); border: 1px solid rgba(160, 180, 255, .3); box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+  h1, h2 { margin: 0 0 8px; font-weight: 900; letter-spacing: .5px; }
+  h1 { font-size: 34px; background: linear-gradient(90deg, #ffe17a, #ff9ad5, #8fd3ff); -webkit-background-clip: text;
+    background-clip: text; color: transparent; }
+  h2 { font-size: 24px; }
+  p { margin: 6px 0; line-height: 1.4; color: #d8defa; font-size: 15px; }
+  .klein { font-size: 13px; color: #9fa9d8; }
+  .gross { font-size: 52px; font-weight: 900; margin: 4px 0; }
+  button.haupt { margin-top: 12px; width: 100%; padding: 15px; border: 0; border-radius: 16px; font-size: 20px; font-weight: 800;
+    color: #1a1033; background: linear-gradient(90deg, #ffd65a, #ff8fc8); box-shadow: 0 4px 18px rgba(255, 160, 200, .35); cursor: pointer; }
+  button.zweit { margin-top: 10px; width: 100%; padding: 11px; border-radius: 14px; font-size: 16px; font-weight: 700; color: #d8defa;
+    background: transparent; border: 1px solid rgba(160, 180, 255, .35); cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<div id="sicher"></div>
+<button id="tonBtn" class="rund" aria-label="Ton an oder aus">🔊</button>
+<button id="neuBtn" class="rund" aria-label="Neu starten">↻</button>
+
+<div id="start" class="ueber">
+  <div class="karte">
+    <h1>Planeten-Fusion</h1>
+    <p>Lass gleiche Planeten zusammenstoßen.<br>Aus zwei wird ein größerer – bis zur <b>Sonne</b>!</p>
+    <button id="losBtn" class="haupt">Spielen</button>
+    <p class="klein">Finger auflegen und ziehen zum Zielen, loslassen zum Fallenlassen.<br>
+      Bleibt ein Planet über der Linie, ist das All voll.</p>
+    <p class="klein" id="startRekord"></p>
+  </div>
+</div>
+
+<div id="ende" class="ueber versteckt">
+  <div class="karte">
+    <h2>Kein Platz mehr im All!</h2>
+    <div class="gross" id="endPunkte">0</div>
+    <p id="endInfo"></p>
+    <button id="nochBtn" class="haupt">Nochmal</button>
+    <button id="menueBtn" class="zweit">Zum Start</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+// ============================================================================================
+// Spielregeln und Physik. Dieser Block muss wiederholbar bleiben: kein Math.random, kein Datum,
+// kein DOM. Zufall nur über mulberry32. tests/sim.test.js liest genau diesen Block.
+// ============================================================================================
+/* SIM-START */
+const K = {
+  B: 360, H: 540,          // Innenmaß des Behälters (Weltmaß, y zeigt nach unten)
+  LINIE: 104,              // Gefahrenlinie (von oben)
+  FALL_Y: 52,              // Höhe, in der der nächste Planet schwebt
+  G: 1600,                 // Schwerkraft
+  DT: 1 / 120, SUB: 4, ITER: 2,
+  ABKLING: 0.5,            // Wartezeit zwischen zwei Würfen
+  SCHONZEIT: 1.0,          // so lange zählt ein frischer Planet nicht für die Linie
+  GRENZE: 2.0,             // so lange darf ein Planet über der Linie bleiben
+  WACHSEN: 0.12,           // so schnell wächst ein verschmolzener Planet auf volle Größe
+  START_STUFEN: 5,         // nur die 5 kleinsten Stufen fallen von oben
+  SONNE_BONUS: 100,
+  STOSS: 0.15, REIBUNG: 0.25, MAX_V: 2600
+};
+const STUFEN = [
+  { name: "Sternenstaub", r: 12 }, { name: "Komet", r: 16 }, { name: "Asteroid", r: 21 }, { name: "Mond", r: 26.5 },
+  { name: "Merkur", r: 32.5 }, { name: "Mars", r: 39 }, { name: "Venus", r: 47 }, { name: "Erde", r: 56 },
+  { name: "Neptun", r: 66 }, { name: "Saturn", r: 77 }, { name: "Jupiter", r: 90 }
+];
+STUFEN.forEach((s, i) => { s.punkte = i * (i + 1) / 2; }); // 0, 1, 3, 6, 10 … 55
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+class Spiel {
+  constructor(seed) {
+    this.rng = mulberry32(seed >>> 0);
+    this.koerper = []; this.ereignisse = [];
+    this.punkte = 0; this.zeit = 0; this.vorbei = false; this.abklingen = 0;
+    this.naechsteId = 1; this.hoechste = 0; this.fusionen = 0; this.sonnen = 0; this.wuerfe = 0;
+    this.aktuell = this.zieh(); this.naechster = this.zieh();
+  }
+  zieh() { return Math.floor(this.rng() * K.START_STUFEN); }
+  get bereit() { return !this.vorbei && this.abklingen <= 0; }
+  get gefahr() { let m = 0; for (const k of this.koerper) if (k.ueber > m) m = k.ueber; return m / K.GRENZE; }
+
+  neu(stufe, x, y, vx, vy, alter, r0) {
+    const ziel = STUFEN[stufe].r;
+    const k = { id: this.naechsteId++, stufe, x, y, vx, vy, r: r0 || ziel, r0: r0 || ziel, ziel, alter, ueber: 0, dreh: 0 };
+    this.koerper.push(k);
+    if (stufe > this.hoechste) this.hoechste = stufe;
+    return k;
+  }
+
+  drop(x) {
+    if (!this.bereit) return false;
+    const st = this.aktuell, r = STUFEN[st].r;
+    x = Math.min(K.B - r, Math.max(r, +x || 0));
+    this.neu(st, x, K.FALL_Y, 0, 0, 0);
+    this.aktuell = this.naechster; this.naechster = this.zieh();
+    this.abklingen = K.ABKLING; this.wuerfe++;
+    this.ereignisse.push({ art: "wurf", x, y: K.FALL_Y, stufe: st });
+    return true;
+  }
+
+  step() {
+    if (this.vorbei) return;
+    const dt = K.DT, h = dt / K.SUB, ks = this.koerper;
+    this.zeit += dt; this.abklingen -= dt;
+    for (const k of ks) {
+      k.alter += dt;
+      if (k.r < k.ziel) k.r = Math.min(k.ziel, k.r + (k.ziel - k.r0) * dt / K.WACHSEN);
+    }
+    for (let s = 0; s < K.SUB; s++) {
+      for (const k of ks) {
+        k.vy += K.G * h;
+        k.vx *= 0.9995; k.vy *= 0.9995;
+        const v = Math.hypot(k.vx, k.vy);
+        if (v > K.MAX_V) { k.vx *= K.MAX_V / v; k.vy *= K.MAX_V / v; }
+        k.x += k.vx * h; k.y += k.vy * h;
+      }
+      for (let it = 0; it < K.ITER; it++) { this.stoesse(); this.waende(); }
+    }
+    for (const k of ks) k.dreh += k.vx * dt / k.r;
+    this.fusion();
+    this.pruefeLinie(dt);
+  }
+
+  stoesse() {
+    const ks = this.koerper, n = ks.length;
+    for (let i = 0; i < n; i++) {
+      const a = ks[i];
+      for (let j = i + 1; j < n; j++) {
+        const b = ks[j], rr = a.r + b.r, dx = b.x - a.x, dy = b.y - a.y;
+        if (dx > rr || dx < -rr || dy > rr || dy < -rr) continue;
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= rr * rr) continue;
+        let d = Math.sqrt(d2), nx = 0, ny = 1;
+        if (d > 1e-6) { nx = dx / d; ny = dy / d; } else d = 0;
+        const ia = 1 / (a.r * a.r), ib = 1 / (b.r * b.r), sum = ia + ib;
+        // Überlappung auflösen: der Schwerere bewegt sich weniger
+        const p = (rr - d) / sum * 0.8;
+        a.x -= nx * p * ia; a.y -= ny * p * ia; b.x += nx * p * ib; b.y += ny * p * ib;
+        // Stoß und Reibung
+        const rvx = b.vx - a.vx, rvy = b.vy - a.vy, vn = rvx * nx + rvy * ny;
+        if (vn < 0) {
+          const jn = -(1 + K.STOSS) * vn / sum;
+          a.vx -= nx * jn * ia; a.vy -= ny * jn * ia; b.vx += nx * jn * ib; b.vy += ny * jn * ib;
+          const tx = -ny, ty = nx, vt = (b.vx - a.vx) * tx + (b.vy - a.vy) * ty, m = K.REIBUNG * jn;
+          let jt = -vt / sum; if (jt > m) jt = m; else if (jt < -m) jt = -m;
+          a.vx -= tx * jt * ia; a.vy -= ty * jt * ia; b.vx += tx * jt * ib; b.vy += ty * jt * ib;
+        }
+      }
+    }
+  }
+
+  waende() {
+    for (const k of this.koerper) {
+      if (k.x < k.r) { k.x = k.r; if (k.vx < 0) k.vx = -k.vx * 0.2; }
+      else if (k.x > K.B - k.r) { k.x = K.B - k.r; if (k.vx > 0) k.vx = -k.vx * 0.2; }
+      if (k.y > K.H - k.r) { k.y = K.H - k.r; if (k.vy > 0) k.vy = -k.vy * 0.15; k.vx *= 0.995; } // Bodenreibung
+    }
+  }
+
+  fusion() {
+    const ks = this.koerper, n = ks.length, neue = [];
+    let weg = false;
+    for (let i = 0; i < n; i++) {
+      const a = ks[i]; if (a.weg) continue;
+      for (let j = i + 1; j < n; j++) {
+        const b = ks[j]; if (b.weg || b.stufe !== a.stufe) continue;
+        const rr = a.r + b.r + 0.6, dx = b.x - a.x, dy = b.y - a.y;
+        if (dx * dx + dy * dy > rr * rr) continue;
+        a.weg = b.weg = weg = true;
+        const st = a.stufe + 1, r0 = Math.min(a.r, b.r);
+        const x = Math.min(K.B - r0, Math.max(r0, (a.x + b.x) / 2)), y = Math.min(K.H - r0, (a.y + b.y) / 2);
+        this.fusionen++;
+        if (st >= STUFEN.length) {           // zwei Jupiter ⇒ Sonne: Bonus, dann verglüht sie
+          this.punkte += K.SONNE_BONUS; this.sonnen++;
+          this.ereignisse.push({ art: "sonne", x, y, punkte: K.SONNE_BONUS });
+        } else {
+          this.punkte += STUFEN[st].punkte;
+          neue.push([st, x, y, (a.vx + b.vx) / 2, (a.vy + b.vy) / 2, r0]);
+          this.ereignisse.push({ art: "fusion", x, y, stufe: st, punkte: STUFEN[st].punkte });
+        }
+        break;
+      }
+    }
+    if (!weg) return;
+    this.koerper = ks.filter(k => !k.weg);
+    for (const [st, x, y, vx, vy, r0] of neue) this.neu(st, x, y, vx, vy, K.SCHONZEIT * 0.5, r0);
+  }
+
+  pruefeLinie(dt) {
+    for (const k of this.koerper) {
+      if (k.alter > K.SCHONZEIT && k.y - k.r < K.LINIE) {
+        k.ueber += dt;
+        if (k.ueber >= K.GRENZE && !this.vorbei) { this.vorbei = true; this.ereignisse.push({ art: "ende", x: k.x, y: k.y }); }
+      } else k.ueber = 0;
+    }
+  }
+
+  pruef() { return this.koerper.map(k => [k.stufe, k.x.toFixed(4), k.y.toFixed(4)].join()).join("|") + "#" + this.punkte; }
+}
+/* SIM-END */
+
+// ============================================================================================
+// Darstellung, Bedienung, Töne
+// ============================================================================================
+const SONNE = STUFEN.length; // Stufe 11 gibt es nur als Lichtblitz und in der Leiste
+const FARBEN = [
+  ["#fff8ff", "#e2c6ff", "#9b6dff"],  // Sternenstaub
+  ["#f4feff", "#9fe6ff", "#2f9bd4"],  // Komet
+  ["#d8c8b3", "#94806b", "#5a4a3c"],  // Asteroid
+  ["#ffffff", "#d9dbe6", "#9aa0b4"],  // Mond
+  ["#f5dcc4", "#bb987b", "#7a5e4c"],  // Merkur
+  ["#ffb48a", "#e3623b", "#992e1c"],  // Mars
+  ["#fff3c4", "#f3cb70", "#c88c38"],  // Venus
+  ["#a6e7ff", "#2f88e0", "#164896"],  // Erde
+  ["#c2dcff", "#4b74ea", "#213896"],  // Neptun
+  ["#fff2c8", "#e9c87c", "#b2893c"],  // Saturn
+  ["#ffe8c6", "#e8a86b", "#a5603a"],  // Jupiter
+  ["#fffbe0", "#ffd84a", "#ff8a1c"]   // Sonne
+];
+
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+const $ = id => document.getElementById(id);
+const speicher = {
+  get(k, d) { try { const v = localStorage.getItem("pl_" + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("pl_" + k, JSON.stringify(v)); } catch {} }
+};
+
+const app = {
+  modus: "demo", sim: null, t: 0, s: 1, ox: 0, oy: 0, vw: 0, vh: 0, dpr: 1, oben: 0, unten: 0,
+  zielX: K.B / 2, zielen: false, wurfWunsch: false, demoWarte: 0, endeTimer: -1,
+  rekord: speicher.get("rekord", 0), neuerRekord: false, ton: speicher.get("ton", true),
+  partikel: [], ringe: [], texte: [], blitz: 0, wackeln: 0
+};
+
+// ---------- Planeten-Bilder (werden je Größe einmal gemalt und dann wiederverwendet) ----------
+const bilder = new Map();
+function planetBild(st, Rpx) {
+  Rpx = Math.max(4, Math.round(Rpx));
+  const key = st + "_" + Rpx;
+  let c = bilder.get(key);
+  if (c) return c;
+  c = document.createElement("canvas");
+  c.width = c.height = Rpx * 2 + 2;
+  const g = c.getContext("2d");
+  g.translate(Rpx + 1, Rpx + 1);
+  malTextur(g, st, Rpx);
+  bilder.set(key, c);
+  return c;
+}
+function lichtBild(Rpx) { // Schatten und Glanz, dreht sich nicht mit
+  Rpx = Math.max(4, Math.round(Rpx));
+  const key = "licht_" + Rpx;
+  let c = bilder.get(key);
+  if (c) return c;
+  c = document.createElement("canvas");
+  c.width = c.height = Rpx * 2 + 2;
+  const g = c.getContext("2d"), R = Rpx;
+  g.translate(R + 1, R + 1);
+  let gr = g.createRadialGradient(R * 0.2, R * 0.25, R * 0.55, 0, 0, R);
+  gr.addColorStop(0, "rgba(10,10,40,0)"); gr.addColorStop(1, "rgba(10,10,45,0.42)");
+  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
+  gr = g.createRadialGradient(-R * 0.38, -R * 0.42, 0, -R * 0.38, -R * 0.42, R * 0.55);
+  gr.addColorStop(0, "rgba(255,255,255,0.55)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
+  g.strokeStyle = "rgba(20,15,50,0.35)"; g.lineWidth = Math.max(1, R * 0.04);
+  g.beginPath(); g.arc(0, 0, R - g.lineWidth / 2, 0, 7); g.stroke();
+  bilder.set(key, c);
+  return c;
+}
+
+function malTextur(g, st, R) {
+  const P = FARBEN[st], z = mulberry32(st * 7919 + 13);
+  const gr = g.createRadialGradient(-R * 0.3, -R * 0.35, R * 0.1, 0, 0, R);
+  gr.addColorStop(0, P[0]); gr.addColorStop(0.55, P[1]); gr.addColorStop(1, P[2]);
+  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
+  g.save(); g.beginPath(); g.arc(0, 0, R, 0, 7); g.clip();
+  const punktIn = f => { const w = z() * Math.PI * 2, d = Math.sqrt(z()) * R * f; return [Math.cos(w) * d, Math.sin(w) * d]; };
+  const krater = (n, farbe, rmin, rmax) => {
+    for (let i = 0; i < n; i++) {
+      const [x, y] = punktIn(0.85), r = R * (rmin + z() * (rmax - rmin));
+      g.fillStyle = farbe; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+      g.strokeStyle = "rgba(255,255,255,0.35)"; g.lineWidth = r * 0.25;
+      g.beginPath(); g.arc(x, y, r, 0.9 * Math.PI, 1.9 * Math.PI); g.stroke();
+    }
+  };
+  const band = (y, hoehe, farbe) => { g.fillStyle = farbe; g.beginPath(); g.ellipse(0, y * R, R * 1.2, hoehe * R, 0, 0, 7); g.fill(); };
+  const fleck = (x, y, rx, ry, farbe, w = 0) => { g.fillStyle = farbe; g.beginPath(); g.ellipse(x * R, y * R, rx * R, ry * R, w, 0, 7); g.fill(); };
+  const stern = (x, y, r) => {
+    g.beginPath();
+    for (let i = 0; i < 8; i++) { const w = i * Math.PI / 4, d = i % 2 ? r * 0.35 : r; g.lineTo(x + Math.cos(w) * d, y + Math.sin(w) * d); }
+    g.fill();
+  };
+  switch (st) {
+    case 0: // Sternenstaub: funkelnde Pünktchen
+      g.fillStyle = "rgba(255,255,255,0.9)";
+      for (let i = 0; i < 6; i++) { const [x, y] = punktIn(0.75); stern(x, y, R * (0.12 + z() * 0.12)); }
+      break;
+    case 1: // Komet: Eis mit Reifspuren
+      g.strokeStyle = "rgba(255,255,255,0.6)"; g.lineCap = "round";
+      for (let i = 0; i < 5; i++) { const [x, y] = punktIn(0.7); g.lineWidth = R * (0.06 + z() * 0.06); g.beginPath(); g.moveTo(x - R * 0.25, y + R * 0.1); g.lineTo(x + R * 0.25, y - R * 0.1); g.stroke(); }
+      fleck(0.2, 0.3, 0.35, 0.18, "rgba(40,130,200,0.35)", 0.4);
+      break;
+    case 2: // Asteroid: Felsbrocken mit Dellen
+      fleck(-0.3, 0.3, 0.5, 0.35, "rgba(70,55,40,0.35)", 0.6);
+      krater(7, "rgba(60,48,36,0.5)", 0.08, 0.2);
+      break;
+    case 3: // Mond: Krater
+      fleck(0.25, -0.2, 0.45, 0.3, "rgba(150,155,175,0.35)", -0.4);
+      krater(6, "rgba(150,155,175,0.55)", 0.08, 0.2);
+      break;
+    case 4: // Merkur: warm, viele kleine Krater
+      krater(10, "rgba(110,80,60,0.4)", 0.05, 0.13);
+      break;
+    case 5: // Mars: dunkle Flecken und eine Polkappe
+      fleck(-0.3, 0.15, 0.45, 0.22, "rgba(150,45,25,0.45)", 0.3);
+      fleck(0.35, 0.45, 0.35, 0.15, "rgba(150,45,25,0.4)", -0.2);
+      fleck(0, -0.98, 0.55, 0.25, "rgba(255,250,245,0.95)");
+      krater(3, "rgba(160,60,35,0.35)", 0.06, 0.12);
+      break;
+    case 6: // Venus: Wolkenwirbel
+      band(-0.45, 0.16, "rgba(255,255,235,0.45)");
+      band(-0.05, 0.12, "rgba(210,150,70,0.35)");
+      band(0.35, 0.18, "rgba(255,250,220,0.4)");
+      band(0.75, 0.12, "rgba(200,140,60,0.35)");
+      break;
+    case 7: // Erde: Kontinente und Wolken
+      g.fillStyle = "#47b863";
+      for (const [x, y, s] of [[-0.35, -0.25, 0.32], [-0.15, 0.05, 0.22], [0.4, 0.25, 0.28], [0.3, -0.5, 0.18], [-0.45, 0.5, 0.16]]) {
+        for (let i = 0; i < 4; i++) { g.beginPath(); g.arc((x + (z() - 0.5) * s) * R, (y + (z() - 0.5) * s) * R, s * R * (0.55 + z() * 0.3), 0, 7); g.fill(); }
+      }
+      g.fillStyle = "rgba(255,255,255,0.75)";
+      for (let i = 0; i < 4; i++) { const [x, y] = punktIn(0.8); g.beginPath(); g.ellipse(x, y, R * (0.18 + z() * 0.15), R * 0.06, 0, 0, 7); g.fill(); }
+      break;
+    case 8: // Neptun: Bänder und dunkler Sturm
+      band(-0.5, 0.1, "rgba(130,170,255,0.45)");
+      band(0.1, 0.08, "rgba(150,190,255,0.4)");
+      band(0.55, 0.12, "rgba(40,70,190,0.4)");
+      fleck(-0.25, 0.3, 0.2, 0.11, "rgba(20,35,110,0.6)");
+      break;
+    case 9: // Saturn: sanfte Bänder (Ring kommt extra)
+      band(-0.55, 0.12, "rgba(255,250,225,0.5)");
+      band(-0.15, 0.1, "rgba(195,150,75,0.35)");
+      band(0.25, 0.14, "rgba(255,245,210,0.45)");
+      band(0.65, 0.12, "rgba(190,140,65,0.4)");
+      break;
+    case 10: // Jupiter: kräftige Streifen und roter Fleck
+      band(-0.7, 0.12, "rgba(190,120,70,0.5)");
+      band(-0.35, 0.1, "rgba(255,240,215,0.6)");
+      band(-0.05, 0.13, "rgba(185,110,60,0.55)");
+      band(0.3, 0.1, "rgba(255,235,205,0.55)");
+      band(0.62, 0.14, "rgba(170,100,55,0.5)");
+      fleck(-0.52, -0.5, 0.2, 0.11, "#c4452e", 0.15);
+      fleck(-0.52, -0.5, 0.1, 0.055, "rgba(255,170,140,0.6)", 0.15);
+      break;
+    case 11: // Sonne
+      g.fillStyle = "rgba(255,255,220,0.5)";
+      for (let i = 0; i < 8; i++) { const [x, y] = punktIn(0.8); g.beginPath(); g.arc(x, y, R * (0.08 + z() * 0.1), 0, 7); g.fill(); }
+      break;
+  }
+  g.restore();
+}
+
+function malRing(c, r, vorne) { // Saturnring: hintere Hälfte vor dem Planeten, vordere danach
+  c.save(); c.rotate(-0.32);
+  c.lineCap = "round";
+  for (const [breite, farbe, rx] of [[r * 0.14, "rgba(225,190,120,0.9)", 1.36], [r * 0.06, "rgba(255,240,200,0.95)", 1.46]]) {
+    c.strokeStyle = farbe; c.lineWidth = breite;
+    c.beginPath(); c.ellipse(0, 0, r * rx, r * rx * 0.24, 0, vorne ? 0 : Math.PI, vorne ? Math.PI : Math.PI * 2); c.stroke();
+  }
+  c.restore();
+}
+
+function malGesicht(c, r, id, angst) {
+  const ex = r * 0.3, ey = -r * 0.02, ew = r * 0.12;
+  const blinzeln = !angst && ((app.t * 1000 + id * 977) % 3900) < 140;
+  c.fillStyle = "#2a1830"; c.strokeStyle = "#2a1830"; c.lineCap = "round";
+  for (const sx of [-1, 1]) {
+    if (blinzeln) {
+      c.lineWidth = r * 0.055; c.beginPath(); c.moveTo(sx * ex - ew * 0.8, ey); c.lineTo(sx * ex + ew * 0.8, ey); c.stroke();
+    } else {
+      c.fillStyle = "#2a1830"; c.beginPath(); c.ellipse(sx * ex, ey, ew * (angst ? 1.05 : 0.85), ew * (angst ? 1.35 : 1.1), 0, 0, 7); c.fill();
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(sx * ex - ew * 0.28, ey - ew * 0.42, ew * 0.36, 0, 7); c.fill();
+    }
+  }
+  c.fillStyle = "rgba(255,110,150,0.45)";
+  for (const sx of [-1, 1]) { c.beginPath(); c.ellipse(sx * r * 0.52, r * 0.2, r * 0.12, r * 0.07, 0, 0, 7); c.fill(); }
+  c.lineWidth = r * 0.055; c.strokeStyle = "#2a1830"; c.fillStyle = "#2a1830";
+  if (angst) { c.beginPath(); c.ellipse(0, r * 0.25, r * 0.07, r * 0.09, 0, 0, 7); c.fill(); }
+  else { c.beginPath(); c.arc(0, r * 0.12, r * 0.13, 0.18 * Math.PI, 0.82 * Math.PI); c.stroke(); }
+}
+
+// zeichnet einen Planeten in Weltmaß (ctx ist schon auf Welt skaliert, Maßstab app.s)
+function malPlanet(c, st, x, y, r, dreh, id, angst, massstab) {
+  const Rpx = r * massstab * app.dpr;
+  c.save(); c.translate(x, y);
+  if (st === 9) malRing(c, r, false);
+  if (st === SONNE) {
+    const gl = c.createRadialGradient(0, 0, r * 0.8, 0, 0, r * 1.6);
+    gl.addColorStop(0, "rgba(255,200,60,0.6)"); gl.addColorStop(1, "rgba(255,150,30,0)");
+    c.fillStyle = gl; c.beginPath(); c.arc(0, 0, r * 1.6, 0, 7); c.fill();
+  }
+  c.save(); c.rotate(dreh);
+  c.drawImage(planetBild(st, Rpx), -r - 1 / (massstab * app.dpr), -r - 1 / (massstab * app.dpr), 2 * r + 2 / (massstab * app.dpr), 2 * r + 2 / (massstab * app.dpr));
+  c.restore();
+  c.drawImage(lichtBild(Rpx), -r - 1 / (massstab * app.dpr), -r - 1 / (massstab * app.dpr), 2 * r + 2 / (massstab * app.dpr), 2 * r + 2 / (massstab * app.dpr));
+  if (r * massstab >= 7) malGesicht(c, r, id, angst);
+  if (st === 9) malRing(c, r, true);
+  c.restore();
+}
+
+// ---------- Hintergrund ----------
+let hintergrund = null, sterne = [];
+function baueHintergrund() {
+  const c = document.createElement("canvas"), w = app.vw * app.dpr, h = app.vh * app.dpr;
+  c.width = w; c.height = h;
+  const g = c.getContext("2d");
+  let gr = g.createLinearGradient(0, 0, 0, h);
+  gr.addColorStop(0, "#070a1f"); gr.addColorStop(0.6, "#11163d"); gr.addColorStop(1, "#1b1446");
+  g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  for (const [x, y, r, farbe] of [[0.15, 0.25, 0.6, "rgba(120,60,200,0.22)"], [0.9, 0.6, 0.55, "rgba(30,140,200,0.16)"], [0.4, 0.95, 0.5, "rgba(220,80,160,0.13)"]]) {
+    gr = g.createRadialGradient(x * w, y * h, 0, x * w, y * h, r * Math.max(w, h));
+    gr.addColorStop(0, farbe); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  }
+  hintergrund = c;
+  sterne = [];
+  const anzahl = Math.round(app.vw * app.vh / 2600);
+  for (let i = 0; i < anzahl; i++) sterne.push({ x: Math.random() * app.vw, y: Math.random() * app.vh, r: 0.4 + Math.random() * 1.3, p: Math.random() * 6.3, f: 0.6 + Math.random() * 2 });
+}
+
+// ---------- Größe und Aufteilung des Bildschirms ----------
+function groesse() {
+  app.vw = innerWidth; app.vh = innerHeight;
+  app.dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  cv.width = Math.round(app.vw * app.dpr); cv.height = Math.round(app.vh * app.dpr);
+  const cs = getComputedStyle($("sicher"));
+  app.oben = parseFloat(cs.paddingTop) || 0; app.unten = parseFloat(cs.paddingBottom) || 0;
+  const hudH = 70, leisteH = 46;
+  const top = app.oben + hudH, boden = app.vh - app.unten - leisteH - 6;
+  const verfH = boden - top - 8, verfW = app.vw - 24;
+  app.s = Math.max(0.2, Math.min(verfW / K.B, verfH / K.H));
+  app.ox = (app.vw - K.B * app.s) / 2;
+  app.oy = top + Math.max(0, (verfH - K.H * app.s) / 2);
+  bilder.clear();
+  baueHintergrund();
+}
+addEventListener("resize", groesse);
+
+// ---------- Töne ----------
+let ac = null;
+function audio() {
+  if (!ac) { try { const C = window.AudioContext || window.webkitAudioContext; if (C) ac = new C(); } catch {} }
+  if (ac && ac.state === "suspended") ac.resume().catch(() => {});
+  return ac;
+}
+function ton(freq, dauer, art = "sine", laut = 0.15, gleit = 0, spaeter = 0) {
+  if (!app.ton || !ac || app.modus === "demo") return;
+  try {
+    const t = ac.currentTime + spaeter, o = ac.createOscillator(), g = ac.createGain();
+    o.type = art; o.frequency.setValueAtTime(freq, t);
+    if (gleit) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq * gleit), t + dauer);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(laut, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dauer);
+    o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + dauer + 0.03);
+  } catch {}
+}
+function vibriere(ms) { if (app.ton && app.modus !== "demo") try { navigator.vibrate && navigator.vibrate(ms); } catch {} }
+
+// ---------- Effekte ----------
+function effekt(e) {
+  if (e.art === "wurf") { ton(320, 0.07, "triangle", 0.07, 0.6); return; }
+  if (e.art === "fusion") {
+    const P = FARBEN[e.stufe], r = STUFEN[e.stufe].r;
+    app.ringe.push({ x: e.x, y: e.y, r: r * 0.8, bis: r * 1.7, leben: 1, farbe: P[1] });
+    const n = 8 + e.stufe * 2;
+    for (let i = 0; i < n; i++) {
+      const w = Math.random() * 6.283, v = 80 + Math.random() * (140 + e.stufe * 25);
+      app.partikel.push({ x: e.x, y: e.y, vx: Math.cos(w) * v, vy: Math.sin(w) * v, leben: 0.5 + Math.random() * 0.4, r: 1.5 + Math.random() * 2.5, farbe: P[Math.random() < 0.5 ? 0 : 1] });
+    }
+    app.texte.push({ x: e.x, y: e.y - r * 0.3, text: "+" + e.punkte, leben: 1, gross: e.stufe >= 7 });
+    if (e.stufe >= 7) app.texte.push({ x: e.x, y: e.y + r * 0.45, text: STUFEN[e.stufe].name + "!", leben: 1.2, gross: false });
+    ton(820 * Math.pow(0.9, e.stufe), 0.2, "sine", 0.2, 1.6);
+    ton(1640 * Math.pow(0.9, e.stufe), 0.09, "triangle", 0.05);
+    vibriere(e.stufe >= 7 ? 35 : 12);
+    if (e.stufe >= 8) app.wackeln = Math.max(app.wackeln, 4 + e.stufe - 8);
+    return;
+  }
+  if (e.art === "sonne") {
+    app.blitz = 1; app.wackeln = 14;
+    app.ringe.push({ x: e.x, y: e.y, r: 60, bis: 330, leben: 1, farbe: "#ffd84a", sonne: true });
+    for (let i = 0; i < 70; i++) {
+      const w = Math.random() * 6.283, v = 150 + Math.random() * 450;
+      app.partikel.push({ x: e.x, y: e.y, vx: Math.cos(w) * v, vy: Math.sin(w) * v, leben: 0.8 + Math.random() * 0.8, r: 2 + Math.random() * 4, farbe: FARBEN[SONNE][Math.floor(Math.random() * 3)] });
+    }
+    app.texte.push({ x: K.B / 2, y: K.H * 0.4, text: "☀️ Sonne! +" + e.punkte, leben: 2, gross: true });
+    [523, 659, 784, 1047, 1319].forEach((f, i) => ton(f, 0.35, "triangle", 0.12, 0, i * 0.09));
+    vibriere([40, 40, 80]);
+    return;
+  }
+  if (e.art === "ende") {
+    [392, 330, 262, 196].forEach((f, i) => ton(f, 0.3, "sine", 0.14, 0.9, i * 0.15));
+    vibriere([60, 60, 120]);
+  }
+}
+
+function effekteTick(dt) {
+  for (const p of app.partikel) { p.leben -= dt; p.vy += 300 * dt; p.vx *= 0.98; p.x += p.vx * dt; p.y += p.vy * dt; }
+  app.partikel = app.partikel.filter(p => p.leben > 0);
+  for (const r of app.ringe) r.leben -= dt * (r.sonne ? 1.2 : 3);
+  app.ringe = app.ringe.filter(r => r.leben > 0);
+  for (const t of app.texte) { t.leben -= dt; t.y -= 40 * dt; }
+  app.texte = app.texte.filter(t => t.leben > 0);
+  app.blitz = Math.max(0, app.blitz - dt * 1.5);
+  app.wackeln = Math.max(0, app.wackeln - dt * 30);
+}
+
+// ---------- Zeichnen ----------
+function zeichne() {
+  const c = ctx, s = app.s, sim = app.sim;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  if (hintergrund) c.drawImage(hintergrund, 0, 0);
+  c.setTransform(app.dpr, 0, 0, app.dpr, 0, 0);
+  for (const st of sterne) {
+    c.globalAlpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(app.t * st.f + st.p));
+    c.fillStyle = "#fff"; c.beginPath(); c.arc(st.x, st.y, st.r, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+
+  // Welt
+  c.save();
+  const wx = app.wackeln ? (Math.random() - 0.5) * app.wackeln : 0, wy = app.wackeln ? (Math.random() - 0.5) * app.wackeln : 0;
+  c.translate(app.ox + wx, app.oy + wy); c.scale(s, s);
+
+  // Behälter innen
+  const rand = 10;
+  c.fillStyle = "rgba(110,130,255,0.07)";
+  rundRechteck(c, -rand / 2, -6, K.B + rand, K.H + rand / 2 + 6, 22); c.fill();
+
+  // Gefahrenlinie
+  const gefahr = sim.gefahr;
+  let naehe = 0;
+  for (const k of sim.koerper) if (k.alter > K.SCHONZEIT) naehe = Math.max(naehe, 1 - Math.min(1, (k.y - k.r - K.LINIE) / 70));
+  c.save();
+  c.setLineDash([10, 8]); c.lineWidth = 2.5;
+  if (gefahr > 0) { const p = 0.55 + 0.45 * Math.sin(app.t * (10 + gefahr * 12)); c.strokeStyle = `rgba(255,80,110,${0.5 + 0.5 * p})`; }
+  else c.strokeStyle = `rgba(200,210,255,${0.18 + naehe * 0.45})`;
+  c.beginPath(); c.moveTo(4, K.LINIE); c.lineTo(K.B - 4, K.LINIE); c.stroke();
+  c.restore();
+
+  // Zielhilfe und schwebender Planet
+  if (app.modus !== "ende" && !sim.vorbei) {
+    const st = sim.aktuell, r = STUFEN[st].r, x = Math.min(K.B - r, Math.max(r, app.zielX));
+    if (app.modus === "spiel") {
+      c.strokeStyle = "rgba(255,255,255,0.18)"; c.lineWidth = 2; c.setLineDash([3, 9]);
+      c.beginPath(); c.moveTo(x, K.FALL_Y + r); c.lineTo(x, K.H); c.stroke(); c.setLineDash([]);
+    }
+    if (sim.bereit) malPlanet(c, st, x, K.FALL_Y + Math.sin(app.t * 3) * 2, r, 0, 0, false, s);
+  }
+
+  for (const k of sim.koerper) malPlanet(c, k.stufe, k.x, k.y, k.r, k.dreh, k.id, k.ueber > 0, s);
+
+  // Effekte
+  for (const r of app.ringe) {
+    const f = 1 - r.leben;
+    c.strokeStyle = r.farbe; c.globalAlpha = Math.max(0, r.leben); c.lineWidth = r.sonne ? 10 : 4;
+    c.beginPath(); c.arc(r.x, r.y, r.r + (r.bis - r.r) * f, 0, 7); c.stroke();
+  }
+  for (const p of app.partikel) {
+    c.globalAlpha = Math.min(1, p.leben * 2); c.fillStyle = p.farbe;
+    c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill();
+  }
+  c.globalAlpha = 1;
+  c.textAlign = "center"; c.textBaseline = "middle";
+  for (const t of app.texte) {
+    c.globalAlpha = Math.min(1, t.leben * 2);
+    c.font = `900 ${t.gross ? 30 : 20}px system-ui, sans-serif`;
+    c.lineWidth = 5; c.strokeStyle = "rgba(20,10,50,0.8)"; c.strokeText(t.text, t.x, t.y);
+    c.fillStyle = "#fff6c8"; c.fillText(t.text, t.x, t.y);
+  }
+  c.globalAlpha = 1;
+
+  // Behälterwand (U-Form, Glas)
+  c.lineCap = "round"; c.lineJoin = "round";
+  for (const [breite, farbe] of [[12, "rgba(120,140,255,0.15)"], [5, "rgba(170,190,255,0.55)"], [1.5, "rgba(255,255,255,0.7)"]]) {
+    c.strokeStyle = farbe; c.lineWidth = breite;
+    c.beginPath(); c.moveTo(-rand / 2, -6); c.lineTo(-rand / 2, K.H + rand / 2 - 18);
+    c.quadraticCurveTo(-rand / 2, K.H + rand / 2, -rand / 2 + 18, K.H + rand / 2);
+    c.lineTo(K.B + rand / 2 - 18, K.H + rand / 2); c.quadraticCurveTo(K.B + rand / 2, K.H + rand / 2, K.B + rand / 2, K.H + rand / 2 - 18);
+    c.lineTo(K.B + rand / 2, -6); c.stroke();
+  }
+  c.restore();
+
+  if (app.blitz > 0) { c.fillStyle = `rgba(255,240,180,${app.blitz * 0.55})`; c.fillRect(0, 0, app.vw, app.vh); }
+
+  zeichneHud(c);
+}
+
+function rundRechteck(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h - r); c.quadraticCurveTo(x, y + h, x + r, y + h);
+  c.lineTo(x + w - r, y + h); c.quadraticCurveTo(x + w, y + h, x + w, y + h - r); c.lineTo(x + w, y); c.closePath();
+}
+
+function zeichneHud(c) {
+  const sim = app.sim, top = app.oben;
+  c.textAlign = "left"; c.textBaseline = "top";
+  if (app.modus !== "demo") {
+    c.fillStyle = "#fff"; c.font = "900 34px system-ui, sans-serif"; c.fillText(String(sim.punkte), 16, top + 8);
+    c.fillStyle = "rgba(200,210,255,0.75)"; c.font = "600 13px system-ui, sans-serif";
+    c.fillText((app.neuerRekord ? "Neuer Rekord! " : "Rekord ") + Math.max(app.rekord, sim.punkte), 16, top + 48);
+    // Vorschau „Danach“
+    const bx = app.vw - 140, by = top + 34, br = 24;
+    c.fillStyle = "rgba(25,32,80,0.7)"; c.strokeStyle = "rgba(170,185,255,0.35)"; c.lineWidth = 1;
+    c.beginPath(); c.arc(bx, by, br, 0, 7); c.fill(); c.stroke();
+    c.textAlign = "right"; c.textBaseline = "middle"; c.fillStyle = "rgba(200,210,255,0.75)";
+    c.fillText("Danach", bx - br - 8, by);
+    const rn = Math.min(br - 5, 8 + sim.naechster * 3);
+    c.save(); c.translate(bx, by); malPlanet(c, sim.naechster, 0, 0, rn, 0, 0, false, 1); c.restore();
+  }
+  // Leiste mit der ganzen Kette
+  const anzahl = SONNE + 1, abst = Math.min(30, (app.vw - 24) / anzahl), r = Math.min(11, abst * 0.4);
+  const y = app.vh - app.unten - 26, x0 = app.vw / 2 - abst * (anzahl - 1) / 2;
+  for (let i = 0; i < anzahl; i++) {
+    const erreicht = i <= sim.hoechste || (i === SONNE && sim.sonnen > 0);
+    c.globalAlpha = erreicht ? 1 : 0.28;
+    c.save(); c.translate(x0 + i * abst, y); malPlanet(c, i, 0, 0, r, 0, 0, false, 1); c.restore();
+  }
+  c.globalAlpha = 1;
+}
+
+// ---------- Ablauf ----------
+function neuesSpiel(modus) {
+  app.sim = new Spiel((Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0);
+  app.modus = modus; app.zielX = K.B / 2; app.wurfWunsch = false; app.zielen = false;
+  app.endeTimer = -1; app.neuerRekord = false; app.demoWarte = 0.6;
+  app.partikel = []; app.ringe = []; app.texte = [];
+  $("start").classList.toggle("versteckt", modus !== "demo");
+  $("ende").classList.add("versteckt");
+  $("startRekord").textContent = app.rekord ? "Dein Rekord: " + app.rekord : "";
+}
+
+function botZiel(sim) { // für das Vorschau-Spiel im Hintergrund
+  const st = sim.aktuell, r = STUFEN[st].r;
+  let best = null;
+  for (const k of sim.koerper) if (k.stufe === st && (!best || k.y < best.y)) best = k;
+  if (best && Math.random() < 0.85) return best.x + (Math.random() - 0.5) * 6;
+  return r + Math.random() * (K.B - 2 * r);
+}
+
+function demoTick(dt) {
+  const sim = app.sim;
+  if (sim.vorbei) { app.demoWarte -= dt; if (app.demoWarte < -1.5) neuesSpiel("demo"); return; }
+  app.demoWarte -= dt;
+  if (app.demoWarte <= 0 && sim.bereit) {
+    const ziel = botZiel(sim);
+    app.zielX += (ziel - app.zielX) * Math.min(1, dt * 8);
+    if (Math.abs(ziel - app.zielX) < 3 || app.demoWarte < -0.6) { sim.drop(ziel); app.demoWarte = 0.55 + Math.random() * 0.4; }
+  }
+}
+
+function wirf() {
+  if (app.modus !== "spiel") return;
+  if (app.sim.drop(app.zielX)) app.wurfWunsch = false;
+  else if (!app.sim.vorbei) app.wurfWunsch = true; // kommt gleich, sobald die Wartezeit vorbei ist
+}
+
+function spielEnde() {
+  app.modus = "ende";
+  const p = app.sim.punkte;
+  if (p > app.rekord) { app.rekord = p; app.neuerRekord = true; }
+  speicher.set("rekord", app.rekord);
+  $("endPunkte").textContent = p;
+  $("endInfo").textContent = (app.neuerRekord ? "Neuer Rekord! " : "Rekord: " + app.rekord + " · ") +
+    "Größter Planet: " + STUFEN[app.sim.hoechste].name + (app.sim.sonnen ? " · Sonnen: " + app.sim.sonnen : "");
+  $("ende").classList.remove("versteckt");
+}
+
+let letzte = performance.now(), rest = 0;
+function rahmen(jetzt) {
+  const dt = Math.min(0.1, Math.max(0, (jetzt - letzte) / 1000));
+  letzte = jetzt; app.t += dt;
+  const sim = app.sim;
+  if (app.modus === "demo") demoTick(dt);
+  if (app.modus !== "ende") {
+    rest += dt;
+    let n = 0;
+    while (rest >= K.DT && n < 12) { sim.step(); rest -= K.DT; n++; }
+    if (n === 12) rest = 0;
+  } else rest = 0;
+  if (app.modus === "spiel" && app.wurfWunsch && sim.bereit) wirf();
+  for (const e of sim.ereignisse) effekt(e);
+  sim.ereignisse.length = 0;
+  if (app.modus === "spiel") {
+    if (sim.punkte > app.rekord && app.rekord > 0) app.neuerRekord = true;
+    if (sim.vorbei) { if (app.endeTimer < 0) app.endeTimer = 1.1; app.endeTimer -= dt; if (app.endeTimer <= 0) spielEnde(); }
+  }
+  effekteTick(dt);
+  zeichne();
+  requestAnimationFrame(rahmen);
+}
+
+// ---------- Bedienung ----------
+function setzeZiel(e) { app.zielX = (e.clientX - app.ox) / app.s; }
+cv.addEventListener("pointerdown", e => {
+  audio();
+  if (app.modus !== "spiel") return;
+  app.zielen = true; setzeZiel(e);
+  try { cv.setPointerCapture(e.pointerId); } catch {}
+});
+cv.addEventListener("pointermove", e => { if (app.modus === "spiel" && (app.zielen || e.pointerType === "mouse")) setzeZiel(e); });
+cv.addEventListener("pointerup", e => { if (app.modus !== "spiel" || !app.zielen) return; app.zielen = false; setzeZiel(e); wirf(); });
+cv.addEventListener("pointercancel", () => { app.zielen = false; });
+addEventListener("keydown", e => {
+  if (app.modus !== "spiel") return;
+  if (e.key === "ArrowLeft") app.zielX = Math.max(0, app.zielX - 14);
+  else if (e.key === "ArrowRight") app.zielX = Math.min(K.B, app.zielX + 14);
+  else if (e.key === " " || e.key === "Enter" || e.key === "ArrowDown") { e.preventDefault(); wirf(); }
+});
+$("losBtn").addEventListener("click", () => { audio(); neuesSpiel("spiel"); });
+$("nochBtn").addEventListener("click", () => { audio(); neuesSpiel("spiel"); });
+$("menueBtn").addEventListener("click", () => neuesSpiel("demo"));
+$("neuBtn").addEventListener("click", () => {
+  if (app.modus === "spiel" && app.sim.wuerfe > 0 && !app.sim.vorbei) { if (app.sim.punkte > app.rekord) { app.rekord = app.sim.punkte; speicher.set("rekord", app.rekord); } }
+  neuesSpiel("spiel");
+});
+function zeigeTon() { $("tonBtn").textContent = app.ton ? "🔊" : "🔇"; }
+$("tonBtn").addEventListener("click", () => { app.ton = !app.ton; speicher.set("ton", app.ton); zeigeTon(); audio(); });
+document.addEventListener("visibilitychange", () => {
+  letzte = performance.now();
+  if (document.hidden && app.sim && app.sim.punkte > app.rekord && app.modus === "spiel") speicher.set("rekord", app.sim.punkte);
+});
+
+// kleines Bild für den Startbildschirm des Handys (wird von werkzeug/baue-icons.js benutzt)
+function malIcon(px) {
+  const c = document.createElement("canvas"); c.width = c.height = px;
+  const g = c.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, px);
+  gr.addColorStop(0, "#1a1550"); gr.addColorStop(1, "#070a1f");
+  g.fillStyle = gr; g.fillRect(0, 0, px, px);
+  g.fillStyle = "#fff";
+  for (let i = 0; i < 18; i++) { const z = mulberry32(i * 31 + 7); g.globalAlpha = 0.4 + z() * 0.6; g.beginPath(); g.arc(z() * px, z() * px, px * (0.004 + z() * 0.006), 0, 7); g.fill(); }
+  g.globalAlpha = 1;
+  const alt = { t: app.t, dpr: app.dpr }; app.t = 1; app.dpr = 1;
+  g.save(); g.translate(px * 0.5, px * 0.53); malPlanet(g, 9, 0, 0, px * 0.27, 0, 1, false, 1); g.restore();
+  app.t = alt.t; app.dpr = alt.dpr;
+  return c.toDataURL("image/png");
+}
+
+window.PF = { K, STUFEN, Spiel, app, neuesSpiel, malIcon, weltZuBild: (x, y) => ({ x: app.ox + x * app.s, y: app.oy + y * app.s }) };
+
+groesse(); zeigeTon(); neuesSpiel("demo");
+requestAnimationFrame(t => { letzte = t; rahmen(t); });
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
