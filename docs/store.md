@@ -62,19 +62,17 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
    „Planet Fusion: Solar System“ setzt später der Workflow. ⚠ Beim ersten Release
    braucht der Was-ist-neu-Text dann auch eine en-US-Fassung
    (`scripts/play-upload.py`, `releaseNotes` steht bisher nur auf de-DE).
-2. **Nutzer und Berechtigungen** → Dienstkonto
-   `play-upload@wellbooked-501311.iam.gserviceaccount.com` für Planeten-Fusion
-   freischalten (Admin). Sonst antwortet die API mit `403 PERMISSION_DENIED`.
-3. **Store-Eintrag → Übersetzungen**: die Sprachen anlegen (de-DE, en-US,
-   en-GB, es-ES, es-419, fr-FR, it-IT, pt-BR, pt-PT, tr-TR, pl-PL, ru-RU, ja-JP,
-   ko-KR, zh-CN, ar). Danach füllt der Workflow alle Texte und Bilder aus.
+2. ~~Dienstkonto freischalten~~: nicht nötig. `play-upload@wellbooked-501311.iam.gserviceaccount.com`
+   ist Kontoadministrator und darf damit jede App im Konto bearbeiten (geprüft 07.12.2026).
+3. ~~Übersetzungen von Hand anlegen~~: nicht nötig. `Play-Eintrag` → `texte` mit
+   Sprache `alle` legt fehlende Sprachen selbst an (PUT in `scripts/play-upload.py`).
 4. **App-Inhalte**: Antworten unten unter „Formulare“. Wichtig: **Werbung: Ja**
    und **Werbe-ID: Ja** schon für die erste Version (anders als bei LoonPop 1.0).
 
 ### 3. AdMob (admob.google.com, dasselbe Konto wie LoonPop)
 
 1. Apps → App hinzufügen → **iOS** → „Ist die App in einem Store?“ Nein → Name
-   `Planeten-Fusion` → App-ID kopieren (`ca-app-pub-…~…`).
+   `Planet Fusion` → App-ID kopieren (`ca-app-pub-…~…`).
 2. In dieser App **drei** Anzeigenblöcke: **Banner**, **Interstitial** und
    **Belohnt** („Platz schaffen“), je die ID kopieren (`ca-app-pub-…/…`).
 3. Dasselbe für **Android**.
