@@ -33,9 +33,16 @@ spec.loader.exec_module(asc)
 def bundle_id(tok):
     res = asc.api(tok, f'bundleIds?filter[identifier]={urllib.parse.quote(asc.BUNDLE)}&limit=5')
     treffer = [b for b in res.get('data', []) if b['attributes'].get('identifier') == asc.BUNDLE]
-    if not treffer:
-        sys.exit(f'Keine App-ID {asc.BUNDLE} — in developer.apple.com unter Identifiers anlegen.')
-    return treffer[0]['id']
+    if treffer:
+        return treffer[0]['id']
+    # Fehlt die App-ID, legt der API-Schluessel (Rolle Admin) sie selbst an —
+    # das spart den Weg ueber developer.apple.com (Planet Fusion, 08.12.2026).
+    print(f'  keine App-ID {asc.BUNDLE} — lege sie an')
+    res = asc.api(tok, 'bundleIds', 'POST', {'data': {'type': 'bundleIds', 'attributes': {
+        'identifier': asc.BUNDLE, 'name': 'Planet Fusion', 'platform': 'IOS'}}}, fatal=False)
+    if res.get('_fehler'):
+        sys.exit(f'App-ID nicht anlegbar ({asc.fehler_text(res)}) — in developer.apple.com unter Identifiers anlegen.')
+    return res['data']['id']
 
 
 def seriell(x):
