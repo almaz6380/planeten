@@ -151,6 +151,12 @@ geht auch vom Handy. Jeder Workflow startet zuerst als Trockenlauf.
    veröffentlicht war, nimmt Google nur einen **Entwurf** an: einmal in der Play
    Console abschicken (Produktion → Release überprüfen → Roll-out starten).
 
+✅ 08.12.2026 so gelaufen: Kauf, Texte, Screenshots, Grafiken (alle Sprachen)
+hochgeladen; versionCode 2 (echte Werbung) direkt mit `Android Release`, Track
+`production` → automatisch Entwurf → von Josef **zur Prüfung eingereicht**.
+versionCode 1 (Testanzeigen) liegt als Entwurf im internen Test und bleibt dort.
+Offen: Dienstkonto-JSON in RevenueCat + Android-Produkt an `no_ads`/`default`.
+
 ⚠ Google verlangt bei **neuen privaten Entwicklerkonten** vor der Produktion einen
 geschlossenen Test mit 12 Testern über 14 Tage. Josefs Konto hat schon Apps im
 Store; gilt die Regel trotzdem, meldet die Konsole es beim Hochstufen.
