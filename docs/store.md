@@ -95,7 +95,10 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
    vor dem ersten echten Kauf), Apps: App Store (`at.gallab.planeten`) und Play
    Store (`at.gallab.planeten`, mit dem Dienstkonto wie bei LoonPop).
 2. ✅ Entitlement **`no_ads`**, Produkt **`planeten_no_ads`** (beide Stores) daran.
-3. Offering `default` (aktuell), Paket **Lifetime** mit beiden Produkten.
+3. ✅ iOS (08.12.2026): Offering `default` (aktuell), Paket **Lifetime** mit
+   `planeten_no_ads` (App Store). ⚠ Android-Produkt fehlt noch, nach dem ersten
+   internen Build dazuhängen. Das Test-Store-Produkt „Lifetime“ und die
+   Berechtigung `planet_fusion_pro` hat RevenueCat selbst angelegt; sie stören nicht.
    ⚠ Fehlt das Android-Produkt im Offering, meldet die App `CONFIGURATION_ERROR`.
 4. ✅ 07.12.2026 von Josef eingetragen: Die beiden öffentlichen SDK-Schlüssel (`appl_…`, `goog_…`) als Repo-Secrets
    `REVENUECAT_IOS_KEY` und `REVENUECAT_ANDROID_KEY` anlegen (sie dürfen auch an
