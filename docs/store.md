@@ -116,6 +116,8 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
 
 ### 5. Schlüssel ins Repo (vom Handy, wie bei LoonPop)
 
+✅ 08.12.2026: alle 12 Secrets in `planeten` (Lauf „Schluessel nach planeten“ #1 in anigosha).
+
 Die Signier-Schlüssel liegen schon in `anigosha`. Dessen Workflow „Schluessel
 nach planeten“ trägt sie hier ein (in anigosha angelegt am 08.12.2026,
 `.github/workflows/schluessel-nach-planeten.yml`).
