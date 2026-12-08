@@ -117,8 +117,8 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
 ### 5. Schlüssel ins Repo (vom Handy, wie bei LoonPop)
 
 Die Signier-Schlüssel liegen schon in `anigosha`. Dessen Workflow „Schluessel
-nach …“ trägt sie hier ein. ⚠ Für Planeten braucht er einen neuen Eintrag in
-anigosha: Den ergänze ich erst, wenn du „ja“ sagst (anderes Repo).
+nach planeten“ trägt sie hier ein (in anigosha angelegt am 08.12.2026,
+`.github/workflows/schluessel-nach-planeten.yml`).
 1. https://github.com/settings/personal-access-tokens/new: Name
    `planeten-schluessel`, Ablauf 7 Tage, *Only select repositories* → `planeten`,
    *Repository permissions* → **Secrets: Read and write** → *Generate token* →
