@@ -26,7 +26,7 @@ import { Capacitor } from '@capacitor/core';
 
 import { partieZuEnde, neuerTakt, videoGesehen, weiter, type Takt } from './werbetakt.ts';
 
-export const MIT_TESTANZEIGEN = true;
+export const MIT_TESTANZEIGEN = false;
 
 // Offizielle Test-Anzeigenbloecke von Google (oeffentlich dokumentiert).
 const TEST = {

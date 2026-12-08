@@ -500,10 +500,31 @@ def main():
             print('  Deutscher Eintrag fehlt noch: Was-ist-neu nur auf Englisch.')
     release['releaseNotes'] = notizen
 
-    call(tok, 'PUT', f'{API}/applications/{PKG}/edits/{eid}/tracks/{a.track}',
-         data={'track': a.track, 'releases': [release]})
+    track_url = f'{API}/applications/{PKG}/edits/{eid}/tracks/{a.track}'
+    call(tok, 'PUT', track_url, data={'track': a.track, 'releases': [release]})
     ziel = 'alle Nutzer' if a.complete else f'{a.fraction * 100:.0f} % der Nutzer'
     print(f'Track {a.track} gesetzt: versionCode {vc} an {ziel}')
+
+    # ⚠ Solange die App nie veroeffentlicht war, nimmt Google nur Entwuerfe an,
+    # egal welcher versionCode (08.12.2026: erste Produktion mit vc 2). Das zeigt
+    # sich erst beim :validate. Dann im selben Edit auf Entwurf umstellen, damit
+    # der Upload nicht verloren geht.
+    if release.get('status') != 'draft':
+        try:
+            call(tok, 'POST', f'{API}/applications/{PKG}/edits/{eid}:validate', fatal=False)
+        except ApiError as e:
+            if 'status draft' not in e.detail:
+                entwurf = None  # anderer Fehler: commit_edit unten meldet ihn
+            else:
+                entwurf = {}
+        else:
+            entwurf = None
+        if entwurf is not None:
+            entwurf = {k: release[k] for k in ('name', 'versionCodes', 'releaseNotes') if k in release}
+            entwurf['status'] = 'draft'
+            call(tok, 'PUT', track_url, data={'track': a.track, 'releases': [entwurf]})
+            print('  App noch nie veroeffentlicht: als ENTWURF gesetzt. In der Play Console')
+            print('  einmal „Release ueberpruefen“ und abschicken.')
 
     # Ueber den Helfer: steht die App unter Richtlinienpruefung, wuerde ein
     # direkter Abschluss die ganze Hochlade-Arbeit verwerfen.
