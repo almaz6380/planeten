@@ -487,8 +487,18 @@ def main():
         # („Only releases with status draft may be created on draft app“, beim
         # :validate, 03.10.2026). Abgeschickt wird der erste in der Play Console.
         release = {'name': release['name'], 'versionCodes': release['versionCodes'], 'status': 'draft'}
+    # Standardsprache der App ist en-US (08.12.2026). Den englischen Text gibt es
+    # immer; den deutschen nur, wenn der deutsche Eintrag schon angelegt ist,
+    # sonst lehnt Google die Sprache ab.
+    notizen = [{'language': 'en-US', 'text': 'Bug fixes and improvements.'}]
     if a.notes:
-        release['releaseNotes'] = [{'language': 'de-DE', 'text': a.notes}]
+        sprachen = {l.get('language') for l in call(
+            tok, 'GET', f'{API}/applications/{PKG}/edits/{eid}/listings').get('listings', [])}
+        if 'de-DE' in sprachen:
+            notizen.append({'language': 'de-DE', 'text': a.notes})
+        else:
+            print('  Deutscher Eintrag fehlt noch: Was-ist-neu nur auf Englisch.')
+    release['releaseNotes'] = notizen
 
     call(tok, 'PUT', f'{API}/applications/{PKG}/edits/{eid}/tracks/{a.track}',
          data={'track': a.track, 'releases': [release]})
