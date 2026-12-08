@@ -692,7 +692,7 @@ def kauf_einrichten(tok):
                 fertig = _hochladen(tok, res, KAUF_BILD, 'inAppPurchaseAppStoreReviewScreenshots')
                 print(f'      {"FEHLER " + fehler_text(fertig) if fertig.get("_fehler") else "ok"}')
     neu = api(tok, f'{V2}/inAppPurchases/{kid}')['data']['attributes'].get('state')
-    print(f'  Zustand jetzt: {neu} (READY_TO_SUBMIT = fertig, wird mit 1.1 eingereicht)')
+    print(f'  Zustand jetzt: {neu} (READY_TO_SUBMIT = fertig, geht mit „einreichen“ zur Pruefung)')
 
 
 def vervollstaendigen(tok):
@@ -764,6 +764,21 @@ def einreichen(tok):
                 'appStoreVersion': {'data': {'type': 'appStoreVersions', 'id': v['id']}}}}}, fatal=False)
         if res.get('_fehler'):
             sys.exit(f'  Version nicht angenommen: {fehler_text(res)}')
+    # Der erste Kauf einer App muss mit einer Version zur Pruefung (Planet Fusion
+    # 1.0, 08.12.2026). Ohne ihn liefe die Version ohne ladbaren Kauf in die
+    # Pruefung — dann lieber gar nicht absenden.
+    for k in api(tok, f'apps/{aid}/inAppPurchasesV2?limit=50').get('data', []):
+        if k['attributes'].get('state') != 'READY_TO_SUBMIT':
+            continue
+        pid = k['attributes'].get('productId')
+        res = api(tok, 'inAppPurchaseSubmissions', 'POST', {'data': {
+            'type': 'inAppPurchaseSubmissions', 'relationships': {
+                'inAppPurchaseV2': {'data': {'type': 'inAppPurchases', 'id': k['id']}}}}}, fatal=False)
+        if res.get('_fehler'):
+            sys.exit(f'  Kauf {pid} nicht mitgeschickt: {fehler_text(res)}\n'
+                     '  Version NICHT abgesendet. In ASC auf der Versionsseite unter '
+                     '„In-App-Käufe und Abonnements“ den Kauf hinzufuegen, dann erneut einreichen.')
+        print(f'  Kauf {pid} geht mit zur Pruefung')
     res = api(tok, f'reviewSubmissions/{sub["id"]}', 'PATCH', {
         'data': {'type': 'reviewSubmissions', 'id': sub['id'], 'attributes': {'submitted': True}}}, fatal=False)
     print(f'  ABSENDEN FEHLGESCHLAGEN: {fehler_text(res)}' if res.get('_fehler')
