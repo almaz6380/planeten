@@ -120,9 +120,14 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
           printf '%s' "$PLAY_KEY_JSON" > "$RUNNER_TEMP/play-key.json"
+          # ⚠ Eine nie veroeffentlichte App nimmt nur Entwuerfe an („Only releases
+          # with status draft may be created on draft app“, LoonPop 03.10.2026).
+          # Den ersten Entwurf schickt Josef in der Play Console ab.
+          ENTWURF=()
+          [ "$VC" = "1" ] && ENTWURF=(--entwurf)
           PLAY_KEY="$RUNNER_TEMP/play-key.json" "$RUNNER_TEMP/venv/bin/python" scripts/play-upload.py \
             --aab android/app/build/outputs/bundle/release/app-release.aab \
-            --track "$TRACK" --complete --notes "$NOTES"
+            --track "$TRACK" --complete "${ENTWURF[@]}" --notes "$NOTES"
 
       - name: Schluessel aufraeumen
         if: always()
