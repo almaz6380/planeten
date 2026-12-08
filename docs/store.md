@@ -90,14 +90,15 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
 
 ### 4. RevenueCat (app.revenuecat.com)
 
-1. ✅ 07.12.2026 Projekt `Planet Fusion` (Play-App noch ohne Dienstkonto-JSON:
-   neue Schlüsseldatei für `play-upload@wellbooked-501311` anlegen und hochladen,
-   vor dem ersten echten Kauf), Apps: App Store (`at.gallab.planeten`) und Play
+1. ✅ 07.12.2026 Projekt `Planet Fusion` (Dienstkonto-JSON von
+   `play-upload@wellbooked-501311` am 08.12.2026 hochgeladen; Produktkatalog lesbar,
+   Prüfung „subscription purchases: package not found“ bis zur Freigabe normal →
+   danach „Check again“), Apps: App Store (`at.gallab.planeten`) und Play
    Store (`at.gallab.planeten`, mit dem Dienstkonto wie bei LoonPop).
 2. ✅ Entitlement **`no_ads`**, Produkt **`planeten_no_ads`** (beide Stores) daran.
 3. ✅ iOS (08.12.2026): Offering `default` (aktuell), Paket **Lifetime** mit
-   `planeten_no_ads` (App Store). ⚠ Android-Produkt fehlt noch, nach dem ersten
-   internen Build dazuhängen. Das Test-Store-Produkt „Lifetime“ und die
+   `planeten_no_ads` (App Store); ✅ 08.12.2026 Android: `planeten_no_ads` aus Play
+   importiert (Non-consumable), an `no_ads` und ins Paket Lifetime gehängt. Das Test-Store-Produkt „Lifetime“ und die
    Berechtigung `planet_fusion_pro` hat RevenueCat selbst angelegt; sie stören nicht.
    ⚠ Fehlt das Android-Produkt im Offering, meldet die App `CONFIGURATION_ERROR`.
 4. ✅ 07.12.2026 von Josef eingetragen: Die beiden öffentlichen SDK-Schlüssel (`appl_…`, `goog_…`) als Repo-Secrets
@@ -155,7 +156,7 @@ geht auch vom Handy. Jeder Workflow startet zuerst als Trockenlauf.
 hochgeladen; versionCode 2 (echte Werbung) direkt mit `Android Release`, Track
 `production` → automatisch Entwurf → von Josef **zur Prüfung eingereicht**.
 versionCode 1 (Testanzeigen) liegt als Entwurf im internen Test und bleibt dort.
-Offen: Dienstkonto-JSON in RevenueCat + Android-Produkt an `no_ads`/`default`.
+RevenueCat Android ✅ 08.12.2026 (siehe Abschnitt 4).
 
 ⚠ Google verlangt bei **neuen privaten Entwicklerkonten** vor der Produktion einen
 geschlossenen Test mit 12 Testern über 14 Tage. Josefs Konto hat schon Apps im
