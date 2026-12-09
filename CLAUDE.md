@@ -64,7 +64,7 @@ Seit 07.12.2026 wird daraus eine richtige App nach dem Vorbild **LoonPop** (`alm
   Stufen. Zufällig geworfen ~102 Würfe, gezielt ~172 (`src/spiel/system.test.ts`).
 - Glas: 360 × 540, Linie 104. Zufällig ~155 Würfe, gezielt ~220.
 - Werbung: Vollbild frühestens nach jeder 3. Runde und 90 s Abstand, nie im Spiel; Banner nur im Menü.
-- Anzeigen nur nach abgeschlossener Einwilligung und canRequestAds (seit 09.12.2026); Ablauf in `src/lib/einwilligung.ts` (iOS: Status → initialize → Formular).
+- Anzeigen nur nach abgeschlossener Einwilligung und canRequestAds (seit 09.12.2026); Ablauf in `src/lib/einwilligung.ts` (iOS: Status → initialize → Formular). Formular auf iOS nur, wenn Tracking erlaubt ist: nach abgelehntem ATT kein zweites Einwilligungsfenster (Apple 5.1.1(iv)), dann keine Werbung bis zur Zustimmung in den Einstellungen.
 
 ## Stand und offene Punkte
 Siehe `UEBERGABE.md`.
