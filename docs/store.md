@@ -33,8 +33,8 @@ Werbung und dem Kauf „Werbung entfernen“ ab der ersten Version**
 ⚠ Die Seiten sind erst erreichbar, wenn dieser Stand in `main` ist **und** unter
 Settings → Pages die Quelle auf **„GitHub Actions“** steht (Workflow `Webseite`).
 
-⚠ **Kontakt-E-Mail:** In den Rechtstexten steht `anigosha@wellbooked.at`, wie in
-LoonPop. Eine eigene Adresse? In `scripts/rechtstexte.py` ändern und die Seiten
+⚠ **Kontakt-E-Mail:** Seit 09.12.2026 steht in den Rechtstexten `63almaz80@gmail.com`,
+wie in LoonPop. Eine eigene Adresse? In `scripts/rechtstexte.py` ändern und die Seiten
 neu erzeugen. Dieselbe Adresse gehört in beide Konsolen.
 
 ⚠ `app-ads.txt` liegt schon unter https://almaz6380.github.io/app-ads.txt (derselbe
