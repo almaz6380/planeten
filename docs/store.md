@@ -44,16 +44,23 @@ AdMob-Publisher wie LoonPop). In beiden Stores als Website dieselbe Domain angeb
 
 ### 1. Apple
 
-1. **developer.apple.com → Identifiers**: App ID `at.gallab.planeten` (keine
-   besonderen Fähigkeiten; In-App-Käufe sind immer an).
-2. **Profiles**: Das App-Store-Profil **`planeten AppStore`** legt der Workflow
-   selbst an (`scripts/profil-holen.py`). Von Hand nur, wenn das scheitert.
-3. **App Store Connect → Apps → +**: Neue App, iOS, Name `Planeten-Fusion`,
-   Hauptsprache Deutsch, Bundle-ID `at.gallab.planeten`, SKU `planeten`.
-   ⚠ Erst hier zeigt sich, ob der Name frei ist. Wenn nicht: Bescheid geben,
-   dann ändere ich ihn in `scripts/store-texte.py` (z. B. „Planeten-Fusion:
-   Sonnensystem“).
+1. ✅ App ID `at.gallab.planeten`: legt `scripts/profil-holen.py` selbst an,
+   wenn sie fehlt (Workflow `App Store` → `profil`, 08.12.2026).
+2. ✅ Profil **`planeten AppStore`** (bzw. „… 2“ mit dem Zertifikat aus dem
+   .p12) legt der Workflow ebenfalls selbst an.
+3. ✅ 08.12.2026 von Josef: **App Store Connect → Apps → +**, Name
+   `Planet Fusion: Solar System`, Primärsprache **Englisch (USA)**, SKU
+   `planeten` (App-ID 6844704078). Das geht nicht über die API.
 4. **Preis**: kostenlos, alle Länder (macht der Workflow `App Store` → `pflicht`).
+5. ⚠ Von Hand in ASC (nicht per API): **App-Datenschutz** (✅ 08.12.2026) und
+   seit Ende 2026 zwei **Compliance-Formulare** „Sicherheit“ und „KI-generierte
+   Inhalte“ (`STATE_ERROR.PPM.compliance.form.…NEW_APP_SUBMISSION_BLOCK` beim
+   Einreichen, 08.12.2026). KI-Inhalte: Nein.
+
+Stand 08.12.2026: Build 1 (1.0.0) an Version 1.0, Texte 16 Sprachen, 64
+Screenshots, Kauf `planeten_no_ads` READY_TO_SUBMIT (2,99 €), `pflicht` gelaufen.
+`einreichen` schickt den ersten Kauf mit (`inAppPurchaseSubmissions`) und sendet
+sonst gar nicht ab.
 
 ### 2. Google Play Console
 
